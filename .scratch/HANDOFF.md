@@ -16,6 +16,26 @@ produced 172 triaged ideas plus 13 parked, twelve research streams, drafts, a
 break-even workbook and ten homepage sketches. All of it is merged. Nothing is
 open in GitHub: PR #9 was the last, and it is merged.
 
+
+## Tools, kit and new research (23 Dec 2026)
+
+- **Tools for her:** the studio desk (quotes and jobs) and a window mock-up
+  maker. See `tools/README.md`, with links.
+- **Print kit:** business card, review card, property-manager one-pager, shop
+  leave-behind, venue sheet, built to PDF from one script so the name is set
+  once. See `kit/README.md`. Not for printing until the name is settled.
+- **Outreach and content:** `kit/pitches.md` and `kit/content-pack.md`.
+- **Contract and policies:** `plan/contract-draft.md` (for one lawyer's read)
+  and `plan/policies.md`, which is also the draft `/policies` page.
+- **Research 13 to 16:** customer journeys, a phone photo guide, grants and
+  support, and partners, venues and 2027 dates. The plan now reflects them:
+  the aquarium bans balloons; Vacasa is Casago; iTrip is the first property
+  manager to try; reply within three working hours; the Seafood & Wine
+  Festival call is due in the first week of January.
+- **Website:** the menu, guides, how it works, questions and policies are
+  built as drafts (website ticket 05's notes). Each goes live by changing
+  `status: draft` to `status: live`.
+
 ## Corrections to `.scratch/README.md`
 
 - "No application code exists yet" is out of date. The site exists under
@@ -53,6 +73,11 @@ month, three money scenarios, the first 90 days and a job playbook. Start at
 - **Numbers:** `plan/numbers.py`. The arch moved from $450 to $550 because
   the model showed $450 pays under $45 an hour.
 - **Website ticket 05 stays blocked** until she agrees the menu.
+- **Re-dated 2026-12-23.** Nothing in the first 90 days had started by
+  then, so `plan/first-90-days.md`, `year-one.md` and the page now run from
+  23 December to the end of March. Valentine's is a small push to people she
+  knows; spring break is the first real selling season. No answers had been
+  saved on the page as of that date.
 
 ## Waiting on a decision
 
@@ -82,11 +107,12 @@ month, three money scenarios, the first 90 days and a job playbook. Start at
     us".
   - Until all of this is done, every enquiry goes to the error page, by
     design.
-- **Trademark:** POPPIE (USPTO 98162236, balloon design) is *reportedly*
-  registered. Confirm it at TSDR and get an attorney's view **before** buying
-  the domain, making signage or filing an assumed business name. The Oregon
-  SOS registry is still unchecked; both registries are blocked from cloud
-  sessions.
+- **Trademark: POPPIE is live** (checked at TSDR on 23 Dec 2026). Registration
+  7388105, May 2024, Class 42, balloon decor, owned by Gather and Pop LLC of
+  Carlsbad, CA. An attorney's view comes **before** the domain, signage or an
+  assumed business name. Questions and a name shortlist:
+  `naming/2026-12-trademark-check.md`. The Oregon SOS registry still needs a
+  search by hand (it blocks automated ones with a captcha).
 - **Domain, then email:** once the domain is bought, set `SITE_URL`, verify
   the domain in Resend, and set `ENQUIRY_FROM` and `site.email`.
 - **Photos:** none exist yet. Work from `/shot-list`.

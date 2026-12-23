@@ -40,7 +40,8 @@ photo spot or the ceremony. Weighted for coast wind.
 
 For a birthday, an anniversary or a reunion in a rental house. We set up
 before check-in: a garland, a number or name piece, and a handwritten card.
-You send the door code; we send a photo when it's ready. We come back and
+You send the door code, or the property manager lets us in; we send a
+photo when it's ready. We come back and
 collect everything after checkout.
 
 - **$395**, collection included.
@@ -100,7 +101,7 @@ confirm insurance covers it, and time one full setup. See
 *A sculpture, made once.*
 
 A figure, a creature or a form, designed and built for you: an octopus for
-an aquarium evening, a heron for a gallery opening, a company's mascot for an
+a seafood festival, a heron for a gallery opening, a company's mascot for an
 anniversary. Each comes with a title card.
 
 - **From $250.** Priced by the hours it takes, at $60 to $75 an hour, plus

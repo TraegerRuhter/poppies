@@ -47,3 +47,20 @@ Also checked: `/about` has no overflow at 1280px or 390px.
   now says the work "starts with a conversation" about colours and space.
 - **No invented prices.** The enquiry form's budget bands were removed (see
   ticket 02).
+
+**2026-12-23 — the menu, built as drafts.**
+
+- **The nine pieces from `.scratch/plan/menu.md`** are in `src/content/services/`,
+  with a tagline, a "from" price, the paths they belong to and an order. Each
+  is `status: draft`: shown while developing, never on the live site
+  (`src/lib/publish.ts`, tested). A path page shows its pieces under "Pieces
+  and prices"; with none live, the section is left out.
+- **New pages, also drafts:** `/menu`, `/how-it-works`, `/questions` (with
+  FAQ structured data), `/policies` (from `.scratch/plan/policies.md`, which
+  waits on the lawyer) in `src/content/info/`, and four guides at `/guides/`
+  from the explainers. The nav and footer link to each once it's live.
+- **To switch one on:** change its `status: draft` to `status: live`.
+  Checked: a build with every draft live builds all 11 pages, and a build
+  with none live builds none of them.
+- **Shared words** (nav, footer, the path pages' closing, the button) moved
+  from components into `src/content/copy.yaml` (decisions §4).

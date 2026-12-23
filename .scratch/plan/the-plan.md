@@ -1,6 +1,6 @@
 # The Poppies plan
 
-2026-11-11. One plan, built from everything in `.scratch/`: twelve research
+2026-11-11, re-dated 2026-12-23. One plan, built from everything in `.scratch/`: twelve research
 streams, 172 ideas, the pricing proposal and the break-even model. The earlier
 work laid out options. **This document picks.** Every pick is a recommendation
 for the owner to overrule, and the twelve calls that are hers alone are in
@@ -102,20 +102,20 @@ anything else does per hour.
   calendar half full by December.
 
 **The art runs through all three.** Her figure sculpture is the thing no
-rival can copy. One public piece each season (a kite festival, the aquarium,
-a library) keeps Poppies in front of the whole coast for the price of a day's
+rival can copy. One public piece each season (a kite festival, a gallery,
+a library; not the aquarium, which bans balloons) keeps Poppies in front of the whole coast for the price of a day's
 work.
 
 ## The year
 
 | Season | The job | What "done" looks like |
 | --- | --- | --- |
-| **Now to February** | Get legal, get photographed, get found | Trademark cleared, registered, insured. 30 photos. Site live with prices. Google profile live. First 5 paid jobs and 5 reviews |
-| **March to May** | Open the celebrations engine | 3 property managers signed. Styled shoot done. Proms and graduations. Wedding-pro mixer in the tent. 15 reviews |
+| **Now to March** | Get legal, get photographed, get found, then sell spring break | Trademark cleared, registered, insured. 30 photos. Site live with prices. Google profile live. 3 property managers signed. First 5 paid jobs and 5 reviews |
+| **April to May** | Open the celebrations engine fully | Styled shoot photos on the wedding pages. Proms and graduations. Wedding-pro mixer in the tent. 15 reviews |
 | **June to September** | Harvest, and sell winter | 2–3 installs a week. First Pavilions. Holiday lobbies and shop orders sold by end of September |
 | **October to December** | Standing work, and book next year | 4 shops on order, 2 lobbies in. 30+ reviews. Next summer half booked |
 
-The week-by-week version of the first season is in `first-90-days.md`. The
+The stretch-by-stretch version of the first season, re-dated to run from 23 December to the end of March, is in `first-90-days.md`. The
 month-by-month year, with numbers, is in `year-one.md`.
 
 ## The money
@@ -146,7 +146,9 @@ vehicle. The first four jobs pay back the lean version.
 
 `job-playbook.md` has the full routine. The rules that matter most:
 
-- **Reply within 24 hours, "no" included.** Rivals ghost people.
+- **Reply within three working hours where she can, 24 at most, "no"
+  included.** Rivals ghost people, and many couples book whoever answers
+  first (`../ideas/research/13`).
 - **Two checks on every quote:** the price is at least 4× materials plus
   mileage, and it pays her $45 an hour or more with the driving counted.
 - **No more than three installs a week** while she works alone.
@@ -171,7 +173,7 @@ Looked at every Monday. All five fit on a card on the fridge.
 
 | Risk | What the plan does about it |
 | --- | --- |
-| **The name.** POPPIE is reportedly a registered trademark for balloon design | Check it this week, before the domain, signs or filings. A lawyer's hour if it's live. The site holds the name in one setting, so a change costs minutes |
+| **The name.** POPPIE is a live federal trademark for balloon decor (checked 23 Dec 2026) | An attorney's hour before the domain, signs or filings. Plan on a new name unless they say it's safe; a shortlist is in `../naming/2026-12-trademark-check.md`. The site holds the name in one setting, so a change costs minutes |
 | **Wind and salt air** | Air-filled, weighted designs. A published "we move indoors above this wind speed" rule. The tent as the fallback |
 | **Too much work for one person** | The three-a-week cap, the minimum, and prices that rise before hours do. A helper at the Strong scenario |
 | **A quiet winter** | The standing-work engine exists for this. It's sold in August |

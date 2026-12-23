@@ -1,0 +1,49 @@
+---
+// A reading page: eyebrow, title, prose, and the enquiry button. Shared by the
+// information pages and the guides.
+import { getEntry } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+interface Props {
+  title: string;
+  eyebrow?: string;
+  description: string;
+  draft: boolean;
+  /** Structured data for search (the questions page's FAQ), already built. */
+  structuredData?: object;
+}
+
+const { title, eyebrow, description, draft, structuredData } = Astro.props;
+const cta = (await getEntry('copy', 'copy'))?.data.path.cta;
+---
+
+<Base title={eyebrow ?? title} description={description}>
+  <article class="reading wrap">
+    {draft && <p class="draft-note">Draft: shown while developing only. Set <code>status: live</code> to publish.</p>}
+    {eyebrow && <p class="eyebrow rise">{eyebrow}</p>}
+    <h1 class="rise">{title}</h1>
+    <div class="prose rise"><slot /></div>
+    <slot name="after" />
+    <a class="button" href="/enquire">{cta}</a>
+  </article>
+  {structuredData && (
+    <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
+  )}
+</Base>
+
+<style>
+  .reading { padding-block: var(--space-5); }
+  .reading h1 { max-width: 40rem; margin-bottom: var(--space-4); }
+  .prose { max-width: 40rem; margin-bottom: var(--space-4); }
+  .prose :global(p), .prose :global(li), .prose :global(dd) { color: var(--ink-muted); }
+  .prose :global(h2) { margin-top: var(--space-5); margin-bottom: var(--space-2); }
+  .prose :global(ul), .prose :global(ol) { padding-left: 1.1em; }
+  .prose :global(li) { margin-bottom: var(--space-1); }
+  .prose :global(li)::marker { color: var(--support); }
+  .prose :global(table) { width: 100%; border-collapse: collapse; margin-bottom: var(--space-3); font-size: var(--step--1); }
+  .prose :global(th), .prose :global(td) { text-align: left; padding: var(--space-1) var(--space-1) var(--space-1) 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .prose :global(dt) { font-weight: 600; margin-top: var(--space-3); }
+  .prose :global(dd) { margin: var(--space-1) 0 0; }
+  .draft-note { display: inline-block; padding: 2px 8px; border: 1px dashed var(--support); font-size: 0.75rem; color: var(--ink-muted); }
+  .wide { max-width: none; }
+</style>

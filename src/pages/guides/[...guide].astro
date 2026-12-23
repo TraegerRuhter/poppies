@@ -1,0 +1,49 @@
+---
+// The guides, from src/content/guides, and their index at /guides. Drafts are
+// built while developing only; with no guide switched on, neither is the index.
+import { getCollection, getEntry, render } from 'astro:content';
+import Reading from '../../components/Reading.astro';
+import { shown } from '../../lib/publish';
+
+export async function getStaticPaths() {
+  const guides = (await getCollection('guides'))
+    .filter((g) => shown(g.data.status))
+    .sort((a, b) => a.data.order - b.data.order);
+  if (guides.length === 0) return [];
+  return [
+    { params: { guide: undefined }, props: { guide: undefined, guides } },
+    ...guides.map((guide) => ({ params: { guide: guide.id }, props: { guide, guides } })),
+  ];
+}
+
+const { guide, guides } = Astro.props;
+const copy = (await getEntry('copy', 'copy'))?.data.guides;
+if (!copy) throw new Error('Missing content: src/content/copy.yaml');
+const Content = guide ? (await render(guide)).Content : null;
+const others = guides.filter((g) => g.id !== guide?.id);
+---
+
+<Reading
+  title={guide?.data.title ?? copy.title}
+  eyebrow={guide ? copy.title : undefined}
+  description={guide?.data.description ?? copy.description}
+  draft={guide ? guide.data.status === 'draft' : guides.every((g) => g.data.status === 'draft')}
+>
+  {Content ? <Content /> : <p>{copy.description}</p>}
+  {others.length > 0 && (
+    <>
+      {guide && <h2>{copy.more}</h2>}
+      <ul class="guides">
+        {others.map((g) => (
+          <li><a href={`/guides/${g.id}`}>{g.data.title}</a><br /><span>{g.data.description}</span></li>
+        ))}
+      </ul>
+    </>
+  )}
+</Reading>
+
+<style>
+  .guides { list-style: none; padding: 0; }
+  .guides li { padding-block: var(--space-2); border-bottom: 1px solid var(--line); }
+  .guides a { font-family: var(--font-display); font-size: var(--step-1); }
+</style>

@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
-import { getEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
+import { shown } from '../lib/publish';
 import { site } from '../site.config';
 import { DEFAULT_OG } from '../lib/og';
 import type { Temperature } from '../lib/paths';
@@ -31,6 +32,12 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.
 const area = await getEntry('serviceArea', 'service-area');
 if (!area) throw new Error('Missing content: src/content/service-area.yaml');
 const towns = area.data.towns;
+const copy = (await getEntry('copy', 'copy'))?.data;
+if (!copy) throw new Error('Missing content: src/content/copy.yaml');
+// Information pages and guides appear in the footer once switched on.
+const infoPages = (await getCollection('info')).filter((p) => shown(p.data.status)).sort((a, b) => a.data.order - b.data.order);
+const menuPage = infoPages.find((p) => p.data.menu);
+const hasGuides = (await getCollection('guides')).some((g) => shown(g.data.status));
 // A guessed list is flagged while developing, never on the live site.
 const flagProvisional = area.data.provisional && import.meta.env.DEV;
 
@@ -78,10 +85,11 @@ const structuredData = localBusiness && {
       <div class="wrap">
         <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>{site.name}</a>
         <nav aria-label="Main">
-          <a href="/celebrations">Celebrations</a>
-          <a href="/weddings">Weddings</a>
-          <a href="/about">About</a>
-          <a href="/enquire">Enquire</a>
+          <a href="/celebrations">{copy.nav.celebrations}</a>
+          <a href="/weddings">{copy.nav.weddings}</a>
+          {menuPage && <a href={`/${menuPage.id}`}>{copy.nav.menu}</a>}
+          <a href="/about">{copy.nav.about}</a>
+          <a href="/enquire">{copy.nav.enquire}</a>
         </nav>
       </div>
     </header>
@@ -91,11 +99,13 @@ const structuredData = localBusiness && {
     <footer class="site-footer">
       <div class="wrap">
         <p class="area">
-          Balloon installations on the Oregon coast — {towns.slice(0, -1).join(', ')}{towns.length > 1 ? ' and ' : ''}{towns.at(-1)}.
+          {copy.footer.area} — {towns.slice(0, -1).join(', ')}{towns.length > 1 ? ' and ' : ''}{towns.at(-1)}.
           {flagProvisional && <span class="provisional">provisional — see src/content/service-area.yaml</span>}
         </p>
         <p class="small">
-          © {new Date().getFullYear()} {site.name} · <a href="/about">About</a> · <a href="/enquire">Enquire</a>
+          © {new Date().getFullYear()} {site.name} · <a href="/about">{copy.nav.about}</a> · <a href="/enquire">{copy.nav.enquire}</a>
+          {infoPages.filter((p) => !p.data.menu).map((p) => <> · <a href={`/${p.id}`}>{p.data.label}</a></>)}
+          {hasGuides && <> · <a href="/guides">{copy.footer.guides}</a></>}
         </p>
       </div>
     </footer>

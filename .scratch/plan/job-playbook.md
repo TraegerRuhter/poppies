@@ -8,7 +8,7 @@ the pricing proposal. Her own way of working overrides anything here.
 
 | Step | What happens | When | Time |
 | --- | --- | --- | --- |
-| **1. Reply** | A personal reply to every enquiry, "no" included. If booked, name someone else | Within 24 hours | 10 min |
+| **1. Reply** | A personal reply to every enquiry, "no" included. If booked, name someone else | Within 3 working hours; 24 at most | 10 min |
 | **2. Quote** | One page: the piece, the size, the colours, the price, teardown, what happens in wind. Run the two checks first | Within 48 hours | 20 min |
 | **3. Hold the date** | Signed contract and half the price. The date isn't held without both | On acceptance | 10 min |
 | **4. Design note** | A short message a week ahead: palette, placement, arrival time, access, latex allergies | 7 days before | 15 min |

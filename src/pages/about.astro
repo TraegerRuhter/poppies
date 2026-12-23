@@ -11,6 +11,7 @@ const { Content } = await render(page);
 // For a business that comes into your home or venue, "who is this person" is a
 // live question (decisions §7), so the portrait is a shot-list slot.
 const portrait = await frameFor('about-portrait');
+const cta = (await getEntry('copy', 'copy'))?.data.path.cta;
 ---
 
 <Base
@@ -26,7 +27,7 @@ const portrait = await frameFor('about-portrait');
       {page.data.eyebrow && <p class="eyebrow rise">{page.data.eyebrow}</p>}
       <h1 class="rise">{page.data.title}</h1>
       <div class="prose rise"><Content /></div>
-      <a class="button" href="/enquire">Start an enquiry</a>
+      <a class="button" href="/enquire">{cta}</a>
     </div>
   </section>
 </Base>
