@@ -115,7 +115,8 @@ distance. It's included in The Arrival and The Pavilion.
 - We set up before check-in and collect after checkout, before the cleaners
   arrive.
 - We need the property manager's OK, and we follow the house rules.
-- Send the door code by [email or text] only. We use it to set up and
+- The property manager lets us in, or you send the door code by [email or
+  text] only. We use it to set up and
   collect, and we delete it within a day of collecting.
 
 ## The tent (The Pavilion)

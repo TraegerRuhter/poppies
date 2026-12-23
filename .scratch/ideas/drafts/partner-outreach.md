@@ -1,5 +1,10 @@
 # Partner outreach: who to contact first, and what to say
 
+> **Updated by research 16 (Dec 2026):** Vacasa is now Casago, with local
+> franchises; iTrip Central Oregon Coast is the first manager to try; the
+> Anchor Inn "grotto" is unconfirmed. The current emails and scripts are in
+> `../../kit/pitches.md`.
+
 *First-contact emails for the four partner types with the most leverage on
 the central coast. Names come from `../research/03-oregon-coast-market.md` §7
 (search snippets). **Confirm each contact by phone or on their website

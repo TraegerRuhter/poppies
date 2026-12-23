@@ -40,7 +40,7 @@ escapes, and nothing is left behind.
 ## What to do instead of a release
 
 If you want a moment when everyone looks up, try a garland send-off line, a
-confetti cannon indoors, ribbon wands, or a photo with the whole party in
+bubbles, ribbon wands, or a photo with the whole party in
 front of the installation. We're happy to design one.
 
 ## Rules on beaches and in parks

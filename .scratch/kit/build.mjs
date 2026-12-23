@@ -128,7 +128,7 @@ const PIECES = [
         <li><strong>The guest books with us</strong>, at least seven days ahead.</li>
         <li><strong>We confirm with you</strong>: the property, the arrival date, and your clean-done and check-in times.</li>
         <li><strong>You keep the code.</strong> Your team lets us in, or issues a one-time code, whichever you prefer.</li>
-        <li><strong>We set up after the clean</strong>, in about an hour, and send you a photo.</li>
+        <li><strong>We set up after the clean</strong>, usually in under an hour, and send you a photo.</li>
         <li><strong>We collect everything</strong> at the next turnover, before your housekeepers start. Nothing is attached to walls; nothing is left behind.</li>
       </ol>
     </div>
