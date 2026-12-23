@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Window mock-up</title>
+<meta name="claude:search" content="A sketching tool for balloon decor: upload a photo of a shop window, room or venue and drag organic garlands, arches, ceiling clouds and clusters onto it, in a chosen colour palette, then copy the picture to send to a client. Opens on a sample shop front. Warm paper surround with a large photo canvas; also called a balloon decor visualiser or mock-up maker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f2ec,#1d1a17);--card:light-dark(#fffdf9,#272320);--ink:light-dark(#2a2622,#f0e9df);
+  --mute:light-dark(#6f675e,#b0a698);--line:light-dark(#e2dbd1,#3b352f);--wash:light-dark(#efe8dd,#2f2a25);
+  --accent:light-dark(#c63e29,#ee6a52);--display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) calc(32px + env(safe-area-inset-bottom,0)) max(16px,env(safe-area-inset-left,0))}
+main{max-width:1240px;margin:0 auto}
+h1{font:500 clamp(30px,5vw,42px)/1.08 var(--display);margin:22px 0 4px}
+p{margin:0 0 10px}
+.mute{color:var(--mute)}.small{font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px}
+@media(min-width:900px){.layout{grid-template-columns:minmax(0,1fr) 300px}}
+.stage{position:relative;background:var(--wash);border-radius:14px;overflow:hidden;touch-action:none;user-select:none}
+canvas{display:block;width:100%;height:auto;cursor:grab}
+canvas.dragging{cursor:grabbing}
+.drop{position:absolute;inset:0;display:grid;place-items:center;background:rgb(0 0 0/.45);color:#fff;font-weight:600;font-size:20px}
+.panel{display:grid;gap:14px;align-content:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.card h2{font:600 14px/1.3 var(--body);margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,.file{font:inherit;font-size:15px;font-weight:500;min-height:44px;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+button.primary,.file.primary{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+button:disabled{opacity:.45;cursor:default}
+.file input{position:absolute;width:1px;height:1px;opacity:0}
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.sw{flex-direction:column;align-items:flex-start;gap:6px;padding:8px 10px}
+.sw span.dots{display:flex;gap:3px}
+.sw span.dots i{width:18px;height:18px;border-radius:50%;display:block;box-shadow:inset 0 -3px 4px rgb(0 0 0/.18)}
+.sw small{font-size:13px}
+label{font-size:14px;font-weight:500;display:flex;justify-content:space-between;gap:8px}
+input[type=range]{width:100%;accent-color:var(--accent);min-height:32px}
+.colours{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.colours input{width:44px;height:44px;border:1px solid var(--line);border-radius:10px;padding:2px;background:var(--bg)}
+.hint{font-size:13px;color:var(--mute);margin-top:8px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:500;z-index:20}
+dialog{border:0;border-radius:16px;padding:16px;width:min(900px,calc(100vw - 24px));background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.5)}
+dialog img{width:100%;height:auto;border-radius:10px;display:block;margin:10px 0}
+</style>
+</head>
+<body>
+<main>
+  <h1>Window mock-up</h1>
+  <p class="mute">Show a shop or a client the piece before they pay a deposit. Start from a photo of their window or room, drag pieces into place, then copy the picture.</p>
+
+  <div class="layout">
+    <div>
+      <div class="stage" id="stage">
+        <canvas id="cv" width="1200" height="800" aria-label="Mock-up canvas. Drag a piece to move it; drag its round handles to reshape it."></canvas>
+        <div class="drop" id="drop" hidden>Drop the photo here</div>
+      </div>
+      <p class="hint" id="help">Drag a piece to move it. The white dots reshape it. Tap empty space to deselect. A sample shop front is shown until you add a photo.</p>
+    </div>
+
+    <div class="panel">
+      <div class="card">
+        <h2>1. The photo</h2>
+        <div class="btns">
+          <label class="file primary" for="file">Choose a photo<input type="file" id="file" accept="image/*"></label>
+          <button type="button" id="sample">Sample shop front</button>
+        </div>
+        <p class="hint">Photos stay on this device. Nothing is uploaded.</p>
+      </div>
+      <div class="card">
+        <h2>2. Add a piece</h2>
+        <div class="btns">
+          <button type="button" data-add="garland">Garland</button>
+          <button type="button" data-add="arch">Arch</button>
+          <button type="button" data-add="cloud">Cloud</button>
+          <button type="button" data-add="cluster">Cluster</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>3. Colours</h2>
+        <div class="swatches" id="palettes"></div>
+        <div class="colours" id="custom" aria-label="Custom colours"></div>
+        <label style="margin-top:10px"><span>Chrome finish</span><input type="checkbox" id="chrome" style="width:22px;height:22px"></label>
+      </div>
+      <div class="card">
+        <h2 id="sel-title">Selected piece</h2>
+        <label for="size"><span>Balloon size</span><output id="size-o"></output></label>
+        <input type="range" id="size" min="0.5" max="2" step="0.05" value="1">
+        <label for="full"><span>Fullness</span><output id="full-o"></output></label>
+        <input type="range" id="full" min="0.4" max="1.8" step="0.05" value="1">
+        <div class="btns" style="margin-top:8px">
+          <button type="button" id="reshuffle">Rearrange</button>
+          <button type="button" id="dup">Duplicate</button>
+          <button type="button" id="del">Remove</button>
+        </div>
+        <p class="hint" id="sel-hint">Select a piece to change it. Palette changes apply to the selected piece, or to new ones.</p>
+      </div>
+      <div class="card">
+        <h2>4. Send it</h2>
+        <div class="btns">
+          <button type="button" class="primary" id="copy">Copy picture</button>
+          <button type="button" id="show">Show picture</button>
+          <button type="button" id="undo">Undo</button>
+        </div>
+        <p class="hint">Copy it into a message or email. Or show it, then press and hold (or right-click) to save.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<dialog id="dlg">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><strong>Your mock-up</strong><button type="button" id="dclose">Close</button></div>
+  <img id="out" alt="The finished mock-up">
+  <p class="hint">Press and hold the picture (or right-click it) to save or share it.</p>
+</dialog>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const PALETTES = [
+  { name: 'Sea glass', c: ['#9fc9c0', '#d8e8e2', '#5d8f8a', '#f4f1ea'] },
+  { name: 'Driftwood', c: ['#cdb79e', '#efe6d8', '#8b7763', '#ffffff'] },
+  { name: 'Tidepool', c: ['#2f5d73', '#e07a5f', '#f2cc8f', '#81b29a'] },
+  { name: 'Blush and ivory', c: ['#f2c6c2', '#fbf3ea', '#d99a94', '#e8d3b8'] },
+  { name: 'Coast sunset', c: ['#ef8a62', '#f6c667', '#d9536b', '#fde7c6'] },
+  { name: 'Poppy', c: ['#d2452f', '#f4e3d3', '#2a2622', '#e98e72'] }
+];
+const $ = id => document.getElementById(id);
+const cv = $('cv'), ctx = cv.getContext('2d');
+let photo = null, W = 1200, H = 800;
+let pieces = [], sel = null, palette = PALETTES[0].c.slice(), chrome = false;
+const history = [];
+
+function toast(m) { const t = $('toast'); t.textContent = m; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
+function rng(seed) { let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const newSeed = () => Math.floor(Math.random() * 1e9);
+const clone = o => JSON.parse(JSON.stringify(o));
+function snapshot() { history.push(clone(pieces)); if (history.length > 40) history.shift(); save(); }
+
+// ---------- the pieces: points are in 0..1 of the picture ----------
+function make(kind) {
+  const base = { id: newSeed(), kind, seed: newSeed(), size: 1, full: 1, colors: palette.slice(), chrome };
+  if (kind === 'garland') return { ...base, pts: [[0.18, 0.2], [0.5, 0.36], [0.82, 0.2]] };
+  if (kind === 'arch') return { ...base, pts: [[0.3, 0.9], [0.7, 0.9], [0.5, 0.25]] };
+  if (kind === 'cloud') return { ...base, pts: [[0.5, 0.14], [0.78, 0.26]] };
+  return { ...base, pts: [[0.5, 0.55], [0.6, 0.55]] };
+}
+const px = p => [p[0] * W, p[1] * H];
+const unit = () => Math.min(W, H) / 800;
+
+function quad(a, c, b, t) { const u = 1 - t; return [u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], u * u * a[1] + 2 * u * t * c[1] + t * t * b[1]]; }
+function quadTan(a, c, b, t) { return [2 * (1 - t) * (c[0] - a[0]) + 2 * t * (b[0] - c[0]), 2 * (1 - t) * (c[1] - a[1]) + 2 * t * (b[1] - c[1])]; }
+
+// An organic run: clusters of mixed sizes along a path, with a little scatter.
+function alongPath(sample, len, s, r, out) {
+  const step = 26 * s.size * unit() / s.full;
+  const n = Math.max(2, Math.round(len / step));
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, [x, y, nx, ny] = sample(t);
+    const k = 2 + Math.floor(r() * 3);
+    for (let j = 0; j < k; j++) {
+      const big = r() < 0.18, rad = (big ? 30 + r() * 12 : 9 + r() * 15) * s.size * unit();
+      const off = (r() - 0.5) * 46 * s.size * unit();
+      out.push({ x: x + nx * off + (r() - 0.5) * 10, y: y + ny * off + (r() - 0.5) * 10, r: rad });
+    }
+  }
+}
+function balloons(s) {
+  const r = rng(s.seed), out = [];
+  if (s.kind === 'garland') {
+    const [a, c, b] = s.pts.map(px);
+    // the control point is where the curve passes through at its middle
+    const cc = [2 * c[0] - (a[0] + b[0]) / 2, 2 * c[1] - (a[1] + b[1]) / 2];
+    const len = Math.hypot(c[0] - a[0], c[1] - a[1]) + Math.hypot(b[0] - c[0], b[1] - c[1]);
+    alongPath(t => { const [x, y] = quad(a, cc, b, t), [tx, ty] = quadTan(a, cc, b, t), l = Math.hypot(tx, ty) || 1; return [x, y, -ty / l, tx / l]; }, len, s, r, out);
+  } else if (s.kind === 'arch') {
+    const [l, rt, top] = s.pts.map(px);
+    const cx = (l[0] + rt[0]) / 2, rx = Math.abs(rt[0] - l[0]) / 2, base = (l[1] + rt[1]) / 2;
+    const ry = Math.max(20, Math.min(rx, base - top[1]));
+    const legTop = top[1] + ry;
+    const leg = Math.max(0, base - legTop), arc = Math.PI * (rx + ry) / 2, len = 2 * leg + arc;
+    alongPath(t => {
+      const d = t * len;
+      if (d < leg) return [l[0], base - d, 1, 0];
+      if (d > leg + arc) return [rt[0], legTop + (d - leg - arc), 1, 0];
+      const th = Math.PI - (d - leg) / arc * Math.PI, x = cx + rx * Math.cos(th), y = legTop - ry * Math.sin(th);
+      const nx = Math.cos(th) * ry, ny = -Math.sin(th) * rx, nl = Math.hypot(nx, ny) || 1; return [x, y, nx / nl, ny / nl];
+    }, len, s, r, out);
+  } else {
+    const [c, e] = s.pts.map(px);
+    const rx = Math.max(20, Math.abs(e[0] - c[0])), ry = s.kind === 'cloud' ? Math.max(14, rx * 0.36) : rx * 0.9;
+    const n = Math.round(rx * ry / (260 * s.size * s.size * unit() * unit()) * s.full * (s.kind === 'cluster' ? 1.4 : 1)) + 3;
+    for (let i = 0; i < n; i++) {
+      const a = r() * Math.PI * 2, d = Math.sqrt(r());
+      const big = r() < 0.16, rad = (big ? 30 + r() * 12 : 10 + r() * 15) * s.size * unit();
+      out.push({ x: c[0] + Math.cos(a) * d * rx, y: c[1] + Math.sin(a) * d * ry, r: rad });
+    }
+  }
+  out.forEach(b => b.c = s.colors[Math.floor(r() * s.colors.length)]);
+  // smaller balloons sit in front, as in a built garland
+  return out.sort((p, q) => q.r - p.r);
+}
+function shade(hex, f) {
+  const n = parseInt(hex.slice(1), 16); let rr = n >> 16, g = n >> 8 & 255, b = n & 255;
+  const m = v => Math.round(f < 0 ? v * (1 + f) : v + (255 - v) * f);
+  return `rgb(${m(rr)},${m(g)},${m(b)})`;
+}
+function drawBalloon(b, ch) {
+  const g = ctx.createRadialGradient(b.x - b.r * 0.35, b.y - b.r * 0.4, b.r * 0.05, b.x, b.y, b.r);
+  g.addColorStop(0, shade(b.c, ch ? 0.75 : 0.42)); g.addColorStop(ch ? 0.35 : 0.55, b.c); g.addColorStop(1, shade(b.c, ch ? -0.55 : -0.28));
+  ctx.beginPath(); ctx.ellipse(b.x, b.y, b.r, b.r * 1.04, 0, 0, Math.PI * 2); ctx.fillStyle = g; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(b.x - b.r * 0.38, b.y - b.r * 0.42, b.r * 0.16, b.r * 0.1, -0.6, 0, Math.PI * 2);
+  ctx.fillStyle = `rgba(255,255,255,${ch ? 0.75 : 0.45})`; ctx.fill();
+}
+function bounds(s) {
+  const bs = balloons(s); if (!bs.length) return null;
+  let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; bs.forEach(b => { x0 = Math.min(x0, b.x - b.r); y0 = Math.min(y0, b.y - b.r); x1 = Math.max(x1, b.x + b.r); y1 = Math.max(y1, b.y + b.r); });
+  return { x0, y0, x1, y1, bs };
+}
+
+// ---------- the sample scene: a shop front, drawn ----------
+function sample() {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#e9e1d4'); g.addColorStop(1, '#d9cdbb');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = '#6d7f86'; ctx.fillRect(0, 0, W, H * 0.12);
+  ctx.fillStyle = '#f6f2ec'; ctx.font = `500 ${H * 0.055}px Fraunces, Georgia, serif`; ctx.textAlign = 'center'; ctx.fillText('Sample shop', W / 2, H * 0.085);
+  const wx = W * 0.08, wy = H * 0.2, ww = W * 0.58, wh = H * 0.62;
+  ctx.fillStyle = '#4a5a60'; ctx.fillRect(wx - 10, wy - 10, ww + 20, wh + 20);
+  const gl = ctx.createLinearGradient(wx, wy, wx + ww, wy + wh); gl.addColorStop(0, '#c8d6d8'); gl.addColorStop(0.55, '#9fb3b6'); gl.addColorStop(1, '#b7c7c9');
+  ctx.fillStyle = gl; ctx.fillRect(wx, wy, ww, wh);
+  ctx.fillStyle = 'rgba(255,255,255,.18)'; ctx.beginPath(); ctx.moveTo(wx + ww * 0.1, wy); ctx.lineTo(wx + ww * 0.35, wy); ctx.lineTo(wx + ww * 0.12, wy + wh); ctx.lineTo(wx - 1, wy + wh); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#8a6f55'; for (let i = 0; i < 3; i++) { const sy = wy + wh * (0.62 + i * 0.12); ctx.fillRect(wx + 20, sy, ww - 40, 8); for (let k = 0; k < 14; k++) { ctx.fillStyle = ['#b85c4b', '#e1c58f', '#5c7f8a', '#8fa77d'][(k + i) % 4]; ctx.fillRect(wx + 30 + k * (ww - 60) / 14, sy - 34 + (k % 3) * 4, (ww - 60) / 14 - 4, 34 - (k % 3) * 4); } ctx.fillStyle = '#8a6f55'; }
+  const dx = W * 0.72, dw = W * 0.2, dh = H * 0.72;
+  ctx.fillStyle = '#4a5a60'; ctx.fillRect(dx - 8, H * 0.18 - 8, dw + 16, dh + 8);
+  ctx.fillStyle = '#2f5d73'; ctx.fillRect(dx, H * 0.18, dw, dh);
+  ctx.fillStyle = '#c8d6d8'; ctx.fillRect(dx + dw * 0.15, H * 0.24, dw * 0.7, dh * 0.4);
+  ctx.fillStyle = '#e1c58f'; ctx.beginPath(); ctx.arc(dx + dw * 0.82, H * 0.6, 8, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#b9ab97'; ctx.fillRect(0, H * 0.9, W, H * 0.1);
+  ctx.textAlign = 'start';
+}
+
+function draw(forExport) {
+  ctx.clearRect(0, 0, W, H);
+  if (photo) ctx.drawImage(photo, 0, 0, W, H); else sample();
+  for (const s of pieces) {
+    const bs = balloons(s);
+    ctx.save(); ctx.shadowColor = 'rgba(0,0,0,.22)'; ctx.shadowBlur = 10 * unit(); ctx.shadowOffsetY = 6 * unit();
+    bs.forEach(b => drawBalloon(b, s.chrome)); ctx.restore();
+    if (!forExport && s === sel) {
+      ctx.save(); ctx.lineWidth = 2 * unit(); ctx.setLineDash([6 * unit(), 5 * unit()]); ctx.strokeStyle = 'rgba(255,255,255,.9)';
+      if (s.kind === 'garland') { const [a, c, b] = s.pts.map(px); ctx.beginPath(); ctx.moveTo(...a); ctx.lineTo(...c); ctx.lineTo(...b); ctx.stroke(); }
+      ctx.restore();
+      s.pts.forEach(p => { const [x, y] = px(p); ctx.beginPath(); ctx.arc(x, y, 11 * unit(), 0, Math.PI * 2); ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 3 * unit(); ctx.strokeStyle = '#c63e29'; ctx.stroke(); });
+    }
+  }
+}
+
+// ---------- pointer ----------
+let drag = null;
+function at(e) { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * W, (e.clientY - r.top) / r.height * H]; }
+cv.addEventListener('pointerdown', e => {
+  const [x, y] = at(e), hr = 26 * unit();
+  if (sel) { const i = sel.pts.findIndex(p => { const [qx, qy] = px(p); return Math.hypot(qx - x, qy - y) < hr; }); if (i >= 0) { snapshot(); drag = { s: sel, i }; cv.setPointerCapture(e.pointerId); return; } }
+  for (let k = pieces.length - 1; k >= 0; k--) {
+    const s = pieces[k], bs = balloons(s);
+    if (bs.some(b => Math.hypot(b.x - x, b.y - y) < b.r)) { sel = s; snapshot(); drag = { s, move: [x, y] }; cv.classList.add('dragging'); cv.setPointerCapture(e.pointerId); syncPanel(); draw(); return; }
+  }
+  sel = null; syncPanel(); draw();
+});
+cv.addEventListener('pointermove', e => {
+  if (!drag) return; const [x, y] = at(e);
+  if (drag.i != null) drag.s.pts[drag.i] = [Math.min(1, Math.max(0, x / W)), Math.min(1, Math.max(0, y / H))];
+  else { const dx = (x - drag.move[0]) / W, dy = (y - drag.move[1]) / H; drag.s.pts = drag.s.pts.map(p => [p[0] + dx, p[1] + dy]); drag.move = [x, y]; }
+  draw();
+});
+const end = () => { if (drag) { drag = null; cv.classList.remove('dragging'); save(); } };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end);
+addEventListener('keydown', e => { if (!sel || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+  if (e.key === 'Delete' || e.key === 'Backspace') { e.preventDefault(); $('del').click(); }
+  const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (mv) { e.preventDefault(); snapshot(); sel.pts = sel.pts.map(p => [p[0] + mv[0] * 0.01, p[1] + mv[1] * 0.01]); draw(); } });
+
+// ---------- photo ----------
+function fit(w, h) { const max = 1600, k = Math.min(1, max / Math.max(w, h)); W = Math.round(w * k); H = Math.round(h * k); cv.width = W; cv.height = H; }
+function loadFile(f) {
+  if (!f || !f.type.startsWith('image/')) { toast('That file isn\'t a picture'); return; }
+  const url = URL.createObjectURL(f), img = new Image();
+  img.onload = () => { photo = img; fit(img.naturalWidth, img.naturalHeight); draw(); toast('Photo added'); };
+  img.onerror = () => toast('Couldn\'t open that picture. Try a JPEG or PNG.');
+  img.src = url;
+}
+$('file').addEventListener('change', e => loadFile(e.target.files[0]));
+$('sample').addEventListener('click', () => { photo = null; fit(1200, 800); draw(); });
+const stage = $('stage');
+['dragenter', 'dragover'].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $('drop').hidden = false; }));
+['dragleave', 'drop'].forEach(t => stage.addEventListener(t, e => { e.preventDefault(); $('drop').hidden = true; }));
+stage.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
+
+// ---------- panel ----------
+function renderPalettes() {
+  $('palettes').innerHTML = PALETTES.map((p, i) => `<button type="button" class="sw" data-p="${i}" aria-pressed="${p.c.join() === palette.join()}"><span class="dots">${p.c.map(c => `<i style="background:${c}"></i>`).join('')}</span><small>${p.name}</small></button>`).join('');
+  $('custom').innerHTML = palette.map((c, i) => `<input type="color" value="${c}" data-c="${i}" aria-label="Colour ${i + 1}">`).join('');
+}
+function applyPalette() { if (sel) { snapshot(); sel.colors = palette.slice(); } renderPalettes(); draw(); save(); }
+$('palettes').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { palette = PALETTES[+b.dataset.p].c.slice(); applyPalette(); } });
+$('custom').addEventListener('input', e => { const i = e.target.dataset.c; if (i != null) { palette[+i] = e.target.value; if (sel) sel.colors = palette.slice(); draw(); } });
+$('custom').addEventListener('change', () => { renderPalettes(); save(); });
+$('chrome').addEventListener('change', e => { chrome = e.target.checked; if (sel) { snapshot(); sel.chrome = chrome; } draw(); });
+function syncPanel() {
+  const on = !!sel; ['size', 'full', 'reshuffle', 'dup', 'del'].forEach(i => $(i).disabled = !on);
+  $('sel-title').textContent = on ? 'Selected: ' + { garland: 'garland', arch: 'arch', cloud: 'cloud', cluster: 'cluster' }[sel.kind] : 'Selected piece';
+  if (on) { $('size').value = sel.size; $('full').value = sel.full; palette = sel.colors.slice(); chrome = sel.chrome; $('chrome').checked = chrome; renderPalettes(); }
+  $('size-o').textContent = on ? Math.round(sel.size * 100) + '%' : ''; $('full-o').textContent = on ? Math.round(sel.full * 100) + '%' : '';
+  $('undo').disabled = !history.length;
+}
+['size', 'full'].forEach(k => {
+  $(k).addEventListener('pointerdown', () => sel && snapshot());
+  $(k).addEventListener('input', e => { if (sel) { sel[k] = +e.target.value; $(k + '-o').textContent = Math.round(sel[k] * 100) + '%'; draw(); } });
+  $(k).addEventListener('change', save);
+});
+document.querySelectorAll('[data-add]').forEach(b => b.addEventListener('click', () => { snapshot(); const s = make(b.dataset.add); pieces.push(s); sel = s; syncPanel(); draw(); save(); }));
+$('reshuffle').addEventListener('click', () => { if (sel) { snapshot(); sel.seed = newSeed(); draw(); save(); } });
+$('dup').addEventListener('click', () => { if (sel) { snapshot(); const c = clone(sel); c.id = newSeed(); c.seed = newSeed(); c.pts = c.pts.map(p => [p[0] + 0.04, p[1] + 0.04]); pieces.push(c); sel = c; syncPanel(); draw(); save(); } });
+$('del').addEventListener('click', () => { if (sel) { snapshot(); pieces = pieces.filter(s => s !== sel); sel = null; syncPanel(); draw(); save(); } });
+$('undo').addEventListener('click', () => { if (!history.length) return; pieces = history.pop(); sel = null; syncPanel(); draw(); save(); });
+
+// ---------- out ----------
+function picture() { draw(true); const url = cv.toDataURL('image/jpeg', 0.9); draw(); return url; }
+$('show').addEventListener('click', () => { $('out').src = picture(); $('dlg').showModal(); });
+$('dclose').addEventListener('click', () => $('dlg').close());
+$('copy').addEventListener('click', async () => {
+  try {
+    draw(true);
+    const blob = await new Promise(r => cv.toBlob(r, 'image/png')); draw();
+    await navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })]);
+    toast('Picture copied. Paste it into a message.');
+  } catch (e) { draw(); $('out').src = picture(); $('dlg').showModal(); toast('Copy was blocked here. Press and hold the picture to save it.'); }
+});
+
+// ---------- keep the pieces through a reload ----------
+const KEY = 'window-mockup-v1';
+function save() { const st = { pieces, palette, chrome }; try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+function start(d) {
+  let st = d && d.pieces ? d : null;
+  if (!st) { try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
+  if (st && Array.isArray(st.pieces)) { pieces = st.pieces; palette = st.palette || palette; chrome = !!st.chrome; }
+  else {
+    // open mid-use: a garland across the top of the sample window, and a cluster by the door
+    const g = make('garland'); g.pts = [[0.07, 0.24], [0.37, 0.4], [0.67, 0.24]];
+    const c = make('cluster'); c.pts = [[0.75, 0.86], [0.81, 0.86]]; c.size = 0.9;
+    pieces = [g, c];
+  }
+  $('chrome').checked = chrome; renderPalettes(); syncPanel(); draw();
+  document.fonts?.ready.then(() => draw());
+}
+window.claude?.hot?.snapshot?.(() => ({ pieces, palette, chrome }));
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>

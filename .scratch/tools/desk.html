@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>The studio desk</title>
+<meta name="claude:search" content="A phone-sized business desk for a one-person balloon installation studio. Price a job from a menu of pieces with travel zones, teardown, rush and minimums, see whether it pays the target hourly rate, copy a ready-to-send quote, then track each enquiry from first message to review. A Monday screen shows five weekly numbers. Warm paper colours with a red accent; also known as a quote calculator, job tracker or mini CRM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#f6f2ec,#1d1a17);--card:light-dark(#fffdf9,#272320);--ink:light-dark(#2a2622,#f0e9df);
+  --mute:light-dark(#6f675e,#b0a698);--line:light-dark(#e2dbd1,#3b352f);--wash:light-dark(#efe8dd,#2f2a25);
+  --accent:light-dark(#c63e29,#ee6a52);--good:light-dark(#2f6b46,#7fc09a);--warn:light-dark(#9a5b00,#f0b45a);
+  --display:'Fraunces',Georgia,serif;--body:'Inter',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--body);overflow-x:clip;
+  padding:env(safe-area-inset-top,0) max(16px,env(safe-area-inset-right,0)) calc(80px + env(safe-area-inset-bottom,0)) max(16px,env(safe-area-inset-left,0))}
+main{max-width:1100px;margin:0 auto}
+h1,h2,h3{font-family:var(--display);font-weight:500;margin:0;line-height:1.1}
+h1{font-size:clamp(32px,6vw,44px)}
+h2{font-size:24px;margin-bottom:12px}
+h3{font-size:18px}
+p{margin:0 0 10px}
+a{color:inherit}
+.mute{color:var(--mute)}.small{font-size:14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header.top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px;padding:24px 0 16px}
+header.top p{margin:4px 0 0}
+#sync{font-size:13px;color:var(--mute)}
+nav.tabs{position:sticky;top:0;z-index:5;display:flex;gap:6px;background:var(--bg);padding:8px 0 12px;border-bottom:1px solid var(--line);margin-bottom:20px;overflow-x:auto}
+nav.tabs a{flex:none;text-decoration:none;font-weight:500;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);min-height:44px;display:flex;align-items:center;gap:6px}
+nav.tabs a[aria-current=page]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+nav.tabs .badge{background:var(--accent);color:#fff;border-radius:999px;font-size:12px;padding:1px 7px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media(min-width:860px){.grid.two{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+label{display:block;font-size:14px;font-weight:500;margin-bottom:4px}
+.field{margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+input,select,textarea{font:inherit;font-size:16px;width:100%;min-height:44px;padding:9px 11px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+textarea{min-height:80px;resize:vertical}
+input[type=checkbox]{width:22px;height:22px;min-height:0;accent-color:var(--accent);margin:0}
+.check{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:400}
+.hint{font-size:13px;color:var(--mute);margin-top:4px}
+button,.btn{font:inherit;font-weight:500;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+button.danger{background:transparent;color:var(--accent);border-color:var(--accent)}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.total{font:500 clamp(40px,9vw,60px)/1 var(--display);margin:6px 0 4px}
+table{width:100%;border-collapse:collapse}
+td{padding:7px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td.n{text-align:right;white-space:nowrap;padding-left:12px;font-variant-numeric:tabular-nums}
+tr.sum td{font-weight:600;border-bottom:0}
+.checks{display:grid;gap:10px;margin-top:16px}
+.chk{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;padding:12px;border-radius:10px;background:var(--wash)}
+.chk b{font-size:20px;line-height:1}
+.chk.ok b{color:var(--good)}.chk.no b{color:var(--accent)}
+.meter{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-top:8px;position:relative}
+.meter i{display:block;height:100%;background:var(--good)}
+.meter.no i{background:var(--accent)}
+.meter s{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+.verdict{font-weight:600;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:500;z-index:20}
+.pipe{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.pipe button{background:var(--card);color:var(--ink);border-color:var(--line);padding:8px 12px}
+.pipe button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jobs{display:grid;gap:10px}
+.job{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;text-align:left;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px;width:100%}
+.job .who{font-weight:600}
+.job .amt{font:500 20px/1.1 var(--display);text-align:right}
+.job .meta{font-size:14px;color:var(--mute)}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--wash);color:var(--ink);margin-right:6px}
+.pill.Enquiry{background:var(--accent);color:#fff}
+.pill.Booked{background:var(--good);color:#fff}
+.late{color:var(--accent);font-weight:600}
+.empty{padding:28px;text-align:center;border:1px dashed var(--line);border-radius:12px;color:var(--mute)}
+.five{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.big{font:500 44px/1 var(--display);margin:8px 0}
+.bars{display:grid;gap:6px;margin-top:10px}
+.bar{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 2.5em;gap:8px;align-items:center;font-size:14px}
+.bar span:nth-child(2){height:12px;border-radius:6px;background:var(--accent)}
+.bar span:last-child{text-align:right;font-variant-numeric:tabular-nums}
+dialog{border:0;border-radius:16px;padding:0;width:min(640px,calc(100vw - 24px));max-height:calc(100vh - 40px);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:rgb(0 0 0/.45)}
+dialog form{padding:20px}
+dialog h2{display:flex;justify-content:space-between;gap:10px}
+fieldset{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 14px}
+legend{font-weight:600;padding:0 6px}
+.note{font-size:13px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+@media(prefers-reduced-motion:no-preference){.meter i{transition:width .25s}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <div>
+    <h1>The studio desk</h1>
+    <p class="mute">Price it, check it pays, send it, track it.</p>
+  </div>
+  <span id="sync">Saved on this device only, until it connects</span>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <a href="#quote" data-tab="quote">Quote</a>
+  <a href="#jobs" data-tab="jobs">Jobs <span class="badge" id="waiting" hidden></span></a>
+  <a href="#monday" data-tab="monday">Monday</a>
+  <a href="#settings" data-tab="settings">Prices</a>
+</nav>
+
+<!-- QUOTE -->
+<section id="v-quote" class="grid two">
+  <div class="card">
+    <h2>The job</h2>
+    <div class="field">
+      <label for="q-piece">Piece</label>
+      <select id="q-piece"></select>
+      <p class="hint" id="q-blurb"></p>
+    </div>
+    <div class="row" id="q-size">
+      <div class="field" data-for="feet"><label for="q-feet">Length (feet)</label><input id="q-feet" type="number" inputmode="decimal" min="1" step="1" value="20"></div>
+      <div class="field" data-for="finish"><label for="q-finish">Finish</label>
+        <select id="q-finish"><option value="std">Standard</option><option value="lush">Lush or chrome</option><option value="flor">With florals or foils</option></select></div>
+      <div class="field" data-for="price"><label for="q-price">Price you'll quote ($)</label><input id="q-price" type="number" inputmode="decimal" min="0" step="5"></div>
+      <div class="field" data-for="mat"><label for="q-mat">Materials estimate ($)</label><input id="q-mat" type="number" inputmode="decimal" min="0" step="5"></div>
+      <div class="field" data-for="hours"><label for="q-hours">Hands-on hours</label><input id="q-hours" type="number" inputmode="decimal" min="0" step="0.25"></div>
+      <div class="field" data-for="months"><label for="q-months">Months</label><input id="q-months" type="number" inputmode="numeric" min="3" step="1" value="3"></div>
+    </div>
+    <div class="check" data-for="photog"><input type="checkbox" id="q-photog"><label for="q-photog" style="margin:0;font-weight:400">Bring a photographer</label></div>
+    <div class="row">
+      <div class="field"><label for="q-zone">Where</label><select id="q-zone"></select></div>
+      <div class="field"><label for="q-date">Event date</label><input id="q-date" type="date"></div>
+    </div>
+    <div class="check" data-for="teardown"><input type="checkbox" id="q-teardown" checked><label for="q-teardown" style="margin:0;font-weight:400">Come back for teardown</label></div>
+    <div class="row">
+      <div class="field"><label for="q-helium">Helium balloons</label><input id="q-helium" type="number" inputmode="numeric" min="0" step="1" value="0"></div>
+      <div class="field"><label for="q-adj">Adjustment ($, minus for a discount)</label><input id="q-adj" type="number" inputmode="decimal" step="5" value="0"></div>
+    </div>
+    <div class="field"><label for="q-adjlabel">Adjustment reads as</label><input id="q-adjlabel" type="text" placeholder="e.g. Second day restyle"></div>
+    <fieldset>
+      <legend>For the quote message</legend>
+      <div class="row">
+        <div class="field"><label for="q-name">Their first name</label><input id="q-name" type="text" autocomplete="off"></div>
+        <div class="field"><label for="q-occasion">Occasion</label><input id="q-occasion" type="text" placeholder="a 40th birthday"></div>
+      </div>
+      <div class="field"><label for="q-colours">Colours and placement</label><input id="q-colours" type="text" placeholder="sage, ivory and blush, over the fireplace"></div>
+    </fieldset>
+  </div>
+
+  <div>
+    <div class="card" aria-live="polite">
+      <p class="mute small" style="margin:0">Quote</p>
+      <div class="total" id="o-total">$0</div>
+      <p class="mute" id="o-deposit"></p>
+      <table id="o-lines"></table>
+      <div class="checks" id="o-checks"></div>
+      <p class="verdict" id="o-verdict"></p>
+      <div class="actions">
+        <button type="button" id="b-copy">Copy quote message</button>
+        <button type="button" class="ghost" id="b-save">Save as a job</button>
+        <button type="button" class="ghost" id="b-reset">Start over</button>
+      </div>
+    </div>
+    <details class="card" style="margin-top:14px">
+      <summary style="cursor:pointer;font-weight:600;min-height:28px">The message it copies</summary>
+      <pre id="o-msg" style="white-space:pre-wrap;font:inherit;font-size:15px;margin:12px 0 0"></pre>
+    </details>
+  </div>
+</section>
+
+<!-- JOBS -->
+<section id="v-jobs" hidden>
+  <div class="actions" style="margin:0 0 14px"><button type="button" id="b-new">Add an enquiry</button></div>
+  <div class="pipe" id="pipe" role="group" aria-label="Show"></div>
+  <div class="jobs" id="joblist"></div>
+</section>
+
+<!-- MONDAY -->
+<section id="v-monday" hidden>
+  <h2 id="m-week">This week</h2>
+  <div class="five" id="five"></div>
+  <div class="card" style="margin-top:20px">
+    <h3>Needs a reply</h3>
+    <div id="m-waiting" style="margin-top:10px"></div>
+  </div>
+</section>
+
+<!-- SETTINGS -->
+<section id="v-settings" hidden>
+  <div class="grid two">
+    <div class="card">
+      <h2>Prices and costs</h2>
+      <p class="mute small">These start from the plan's proposed menu. Change any of them once she's agreed the menu, or once she's timed real jobs. Every quote uses the numbers here.</p>
+      <div id="s-fields"></div>
+      <div class="actions"><button type="button" id="b-sset">Save prices</button><button type="button" class="ghost" id="b-sdef">Back to the plan's numbers</button></div>
+    </div>
+    <div class="card">
+      <h2>Travel zones</h2>
+      <p class="mute small">The zone fees beyond Lincoln County are the plan's suggestion (about $1.50 a mile beyond the free zone, there and back). Change them to whatever she decides.</p>
+      <div id="z-fields"></div>
+      <h3 style="margin-top:20px">Google reviews</h3>
+      <div class="field" style="margin-top:8px"><label for="s-reviews">Total on the profile today</label><input id="s-reviews" type="number" min="0" inputmode="numeric"></div>
+      <p class="note">Saved jobs and prices are visible only to the page's owner and its Editors. Viewers and anyone with a link see nothing saved.</p>
+    </div>
+  </div>
+</section>
+
+<dialog id="dlg">
+  <form method="dialog" id="jobform">
+    <h2><span id="d-title">Job</span><button type="button" class="ghost" id="d-close" aria-label="Close">Close</button></h2>
+    <div class="row">
+      <div class="field"><label for="j-name">Name</label><input id="j-name" type="text" autocomplete="off" required></div>
+      <div class="field"><label for="j-status">Stage</label><select id="j-status"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="j-occasion">Occasion</label><input id="j-occasion" type="text"></div>
+      <div class="field"><label for="j-piece">Piece</label><select id="j-piece"></select></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="j-date">Event date</label><input id="j-date" type="date"></div>
+      <div class="field"><label for="j-zone">Where</label><select id="j-zone"></select></div>
+      <div class="field"><label for="j-price">Price ($)</label><input id="j-price" type="number" inputmode="decimal" min="0"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label for="j-source">How they found her</label><select id="j-source"></select></div>
+      <div class="field"><label for="j-contact">Best way to reach them</label><input id="j-contact" type="text" autocomplete="off"></div>
+    </div>
+    <fieldset>
+      <legend>Timing</legend>
+      <div class="row">
+        <div class="field"><label for="j-received">Enquiry came in</label><input id="j-received" type="datetime-local"></div>
+        <div class="field"><label for="j-replied">She replied</label><input id="j-replied" type="datetime-local"></div>
+      </div>
+      <div class="actions" style="margin-top:0"><button type="button" class="ghost" id="j-repliednow">Replied just now</button></div>
+    </fieldset>
+    <fieldset>
+      <legend>After the job</legend>
+      <div class="row">
+        <div class="field"><label for="j-hours">All hours, driving included</label><input id="j-hours" type="number" inputmode="decimal" min="0" step="0.25"></div>
+        <div class="field"><label for="j-miles">Miles driven</label><input id="j-miles" type="number" inputmode="decimal" min="0"></div>
+        <div class="field"><label for="j-mat">Materials spent ($)</label><input id="j-mat" type="number" inputmode="decimal" min="0"></div>
+      </div>
+      <div class="check"><input type="checkbox" id="j-asked"><label for="j-asked" style="margin:0;font-weight:400">Photos sent and review asked</label></div>
+      <div class="check"><input type="checkbox" id="j-reviewed"><label for="j-reviewed" style="margin:0;font-weight:400">They left a review</label></div>
+      <p class="hint" id="j-perhour"></p>
+    </fieldset>
+    <div class="field"><label for="j-notes">Notes</label><textarea id="j-notes" placeholder="Colours, access, door code arrangements, anything to remember"></textarea></div>
+    <div class="actions">
+      <button type="submit" id="j-save" value="save">Save</button>
+      <button type="button" class="danger" id="j-del">Delete</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" hidden></div>
+</main>
+
+<script>
+{
+// ---------- defaults, from .scratch/plan/menu.md and numbers.py ----------
+const DEF = {
+  biz: 'Poppies', wage: 45, mile: 0.76, card: 0.03, rushPct: 15, rushMin: 50, rushDays: 7, helium: 3, deposit: 50,
+  ftStd: 28, ftLush: 35, ftFlor: 42, matStd: 2.2, matLush: 3.0, matFlor: 4.5, minPerFt: 16.5,
+  arch: 550, arrival: 395, question: 750, photog: 450, photogCost: 350, collected: 136,
+  pavilion: 3000, standing: 240, ribbon: 350, hourly: 65
+};
+const SFIELDS = [
+  ['biz', 'Business name, as it appears in quotes', 'text'],
+  ['wage', 'Target earnings per hour ($)'],
+  ['ftStd', 'Tideline, standard ($ a foot)'], ['ftLush', 'Tideline, lush or chrome ($ a foot)'], ['ftFlor', 'Tideline, florals or foils ($ a foot)'],
+  ['matStd', 'Materials, standard ($ a foot)'], ['matLush', 'Materials, lush ($ a foot)'], ['matFlor', 'Materials, florals ($ a foot)'],
+  ['minPerFt', 'Build time (minutes a foot)'],
+  ['arch', 'The Headland ($)'], ['arrival', 'The Arrival ($)'], ['question', 'The Question, from ($)'],
+  ['photog', 'Photographer, added to the price ($)'], ['photogCost', 'Photographer, paid out ($)'],
+  ['collected', 'Collected ($)'], ['pavilion', 'The Pavilion, from ($)'], ['standing', 'The Standing Order ($ a month)'],
+  ['ribbon', 'Ribbon-cutting garland ($)'], ['hourly', 'Commission rate ($ an hour)'],
+  ['rushPct', 'Rush fee (%)'], ['rushMin', 'Rush fee, at least ($)'], ['rushDays', 'Rush if inside (days)'],
+  ['helium', 'Helium ($ a balloon)'], ['deposit', 'Deposit to hold the date (%)'], ['mile', 'Cost per mile ($)']
+];
+const DZONES = [
+  { id: 'z1', name: 'Lincoln City to Yachats', miles: 25, hours: 0.5, fee: 0, min: 500, tear: 120 },
+  { id: 'z2', name: 'Tillamook, Pacific City or Florence', miles: 55, hours: 1.1, fee: 90, min: 650, tear: 180 },
+  { id: 'z3', name: 'Inland: Corvallis, Salem, Eugene', miles: 80, hours: 1.6, fee: 165, min: 800, tear: 240 }
+];
+// kind: how the price is set. min: the zone minimum applies. tear: 'opt' optional, 'inc' included, 'no' none. travel: zone fee applies.
+const PIECES = [
+  { id: 'tideline', name: 'The Tideline', blurb: 'Organic garland, priced by the foot.', shows: ['feet', 'finish', 'teardown'], min: true, tear: 'opt', travel: true },
+  { id: 'headland', name: 'The Headland', blurb: 'A freestanding 8 to 10 ft arch.', shows: ['teardown'], min: true, tear: 'opt', travel: true, mat: 60, hours: 5 },
+  { id: 'arrival', name: 'The Arrival', blurb: 'Rental-house surprise. Collection included.', shows: [], min: false, tear: 'inc', travel: true, mat: 40, hours: 3 },
+  { id: 'question', name: 'The Question', blurb: 'A proposal setup. In an hour before, gone an hour after.', shows: ['price', 'photog'], min: true, tear: 'inc', travel: true, mat: 90, hours: 5 },
+  { id: 'collected', name: 'Collected', blurb: 'An 8 ft garland to pick up and hang. No minimum, no install.', shows: [], min: false, tear: 'no', travel: false, mat: 17.6, hours: 2.45, trips: 0 },
+  { id: 'cloud', name: 'The Cloud', blurb: 'A ceiling installation. Enter your price and estimates.', shows: ['price', 'mat', 'hours', 'teardown'], min: true, tear: 'opt', travel: true },
+  { id: 'pavilion', name: 'The Pavilion', blurb: 'The tent, dressed. Permit and teardown included. 30 days ahead.', shows: ['price'], min: true, tear: 'inc', travel: true, mat: 450, hours: 22, trips: 3 },
+  { id: 'commission', name: 'The Commission', blurb: 'A sculpture. Hours at the commission rate, plus materials.', shows: ['mat', 'hours', 'teardown'], min: true, tear: 'opt', travel: true },
+  { id: 'standing', name: 'The Standing Order', blurb: 'A 10 ft window piece, changed monthly. Three months at least.', shows: ['months'], min: false, tear: 'no', travel: false, mat: 25, hours: 3, trips: 0.5 },
+  { id: 'ribbon', name: 'Ribbon-cutting garland', blurb: 'For an opening, with an oversized ribbon.', shows: ['teardown'], min: false, tear: 'opt', travel: true, mat: 30, hours: 2.5 }
+];
+const STAGES = ['Enquiry', 'Quoted', 'Booked', 'Done', 'Lost'];
+const SOURCES = ['Website', 'Google', 'Instagram', 'Property manager', 'Venue or planner', 'Word of mouth', 'Repeat client', 'Walk-in', 'Other'];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const money = n => (n < 0 ? '−$' : '$') + Math.abs(Math.round(n)).toLocaleString('en-US');
+const num = (v, d = 0) => { const n = parseFloat(v); return Number.isFinite(n) ? n : d; };
+const today = () => { const d = new Date(); d.setHours(0, 0, 0, 0); return d; };
+const parseDay = s => { if (!s) return null; const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const dayStr = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const localDT = d => dayStr(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+const nice = s => { const d = parseDay(s); return d ? d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : ''; };
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 2200); }
+
+// ---------- state ----------
+let S = { ...DEF }, Z = DZONES.map(z => ({ ...z })), reviews = 0;
+let jobs = new Map();
+let db = null, filter = 'Open', editing = null;
+
+const LS = 'studio-desk-v1';
+function lsLoad() { try { const d = JSON.parse(localStorage.getItem(LS) || '{}'); if (d.S) S = { ...DEF, ...d.S }; if (d.Z) Z = d.Z; if (d.reviews != null) reviews = d.reviews; if (d.jobs) jobs = new Map(Object.entries(d.jobs)); } catch (e) {} }
+function lsSave() { try { localStorage.setItem(LS, JSON.stringify({ S, Z, reviews, jobs: Object.fromEntries(jobs) })); } catch (e) {} }
+
+// ---------- pricing ----------
+function piece() { return PIECES.find(p => p.id === $('q-piece').value) || PIECES[0]; }
+function zone(id) { return Z.find(z => z.id === id) || Z[0]; }
+
+function quote() {
+  const p = piece(), z = zone($('q-zone').value);
+  const lines = []; let mat = 0, hands = 0, trips = p.trips ?? 1, extraCost = 0;
+  const feet = Math.max(1, num($('q-feet').value, 20));
+  const fin = $('q-finish').value;
+  const priceIn = num($('q-price').value, NaN);
+  const matIn = num($('q-mat').value, NaN), hrsIn = num($('q-hours').value, NaN);
+  let base;
+  switch (p.id) {
+    case 'tideline': {
+      const rate = fin === 'lush' ? S.ftLush : fin === 'flor' ? S.ftFlor : S.ftStd;
+      base = feet * rate; mat = feet * (fin === 'lush' ? S.matLush : fin === 'flor' ? S.matFlor : S.matStd);
+      hands = feet * S.minPerFt / 60 + 1;
+      lines.push([`The Tideline, ${feet} ft${fin === 'lush' ? ', lush' : fin === 'flor' ? ', with florals' : ''} at ${money(rate)} a foot`, base]); break;
+    }
+    case 'headland': base = S.arch; lines.push(['The Headland arch, installed', base]); break;
+    case 'arrival': base = S.arrival; lines.push(['The Arrival, set up before check-in, collected after', base]); break;
+    case 'question': base = Number.isFinite(priceIn) ? priceIn : S.question; lines.push(['The Question, proposal setup', base]);
+      if ($('q-photog').checked) { lines.push(['Photographer', S.photog]); extraCost += S.photogCost; } break;
+    case 'collected': base = S.collected; lines.push(['Collected, 8 ft garland to pick up', base]); break;
+    case 'cloud': base = Number.isFinite(priceIn) ? priceIn : 450; lines.push(['The Cloud, ceiling installation', base]); break;
+    case 'pavilion': base = Number.isFinite(priceIn) ? priceIn : S.pavilion; lines.push(['The Pavilion: tent, decor, fire permit and teardown', base]); break;
+    case 'commission': { const h = Number.isFinite(hrsIn) ? hrsIn : 4, m = Number.isFinite(matIn) ? matIn : 40;
+      base = Math.max(250, h * S.hourly + m); lines.push([`The Commission: ${h} hours at ${money(S.hourly)}, plus materials`, base]); break; }
+    case 'standing': { const mo = Math.max(3, Math.round(num($('q-months').value, 3)));
+      base = S.standing; lines.push([`The Standing Order, ${money(S.standing)} a month (${mo} months, ${money(S.standing * mo)} in all)`, base]); break; }
+    case 'ribbon': base = S.ribbon; lines.push(['Ribbon-cutting garland', base]); break;
+  }
+  if (p.mat != null && !(p.shows.includes('mat'))) mat = p.mat;
+  if (p.hours != null && !(p.shows.includes('hours'))) hands = p.hours;
+  if (p.shows.includes('mat')) mat = Number.isFinite(matIn) ? matIn : (p.id === 'cloud' ? 0.15 * base : 40);
+  if (p.shows.includes('hours')) hands = Number.isFinite(hrsIn) ? hrsIn : (p.id === 'cloud' ? 5 : 4);
+
+  if (p.travel && z.fee > 0) lines.push([`Travel, ${z.name}`, z.fee]);
+  const tear = p.tear === 'opt' && $('q-teardown').checked;
+  if (tear) { lines.push(['Teardown visit', z.tear]); trips += 1; hands += 0.75; }
+  if (p.tear === 'inc' && p.id !== 'pavilion' && p.id !== 'arrival') hands += 0.5;
+  if (p.tear === 'inc' && p.id === 'arrival') trips = 2;
+  const he = Math.max(0, Math.round(num($('q-helium').value)));
+  if (he) lines.push([`Helium, ${he} balloons at ${money(S.helium)}`, he * S.helium]);
+
+  let sub = lines.reduce((a, l) => a + l[1], 0);
+  if (p.min && sub < z.min) { lines.push([`Brings it to the ${money(z.min)} minimum for ${z.name}`, z.min - sub]); sub = z.min; }
+
+  const ev = parseDay($('q-date').value);
+  const days = ev ? Math.round((ev - today()) / 864e5) : null;
+  const rushDays = p.id === 'arrival' ? 3 : S.rushDays;
+  if (days != null && days >= 0 && days < rushDays && !['collected', 'standing', 'pavilion'].includes(p.id)) {
+    const r = Math.max(S.rushMin, sub * S.rushPct / 100); lines.push([`Rush, inside ${rushDays} days`, r]); sub += r;
+  }
+  const adj = num($('q-adj').value);
+  if (adj) { lines.push([$('q-adjlabel').value.trim() || (adj < 0 ? 'Discount' : 'Adjustment'), adj]); sub += adj; }
+  const total = Math.max(0, sub);
+
+  const oneWay = p.travel ? z.miles : 25, driveH = p.travel ? z.hours : 0.5;
+  const mileage = trips * 2 * oneWay * S.mile;
+  const hours = hands + trips * 2 * driveH;
+  const cost = mat + mileage + extraCost + total * S.card + he * 1.2;
+  const keep = total - cost;
+  const perHour = hours > 0 ? keep / hours : 0;
+  const multiple = (mat + mileage) > 0 ? (total - extraCost) / (mat + mileage) : 99;
+  return { p, z, lines, total, mat, mileage, hours, keep, perHour, multiple, days, ev, tear, feet, he };
+}
+
+function render() {
+  const p = piece();
+  document.querySelectorAll('#v-quote [data-for]').forEach(el => el.hidden = !p.shows.includes(el.dataset.for));
+  $('q-blurb').textContent = p.blurb;
+  if (p.id === 'question' && !$('q-price').value) $('q-price').placeholder = S.question;
+  else if (p.id === 'pavilion') $('q-price').placeholder = S.pavilion;
+  else if (p.id === 'cloud') $('q-price').placeholder = '450 small room, 1,200 statement';
+  $('q-zone').disabled = !p.travel;
+
+  const q = quote();
+  $('o-total').textContent = money(q.total);
+  const dep = q.p.id === 'standing' ? 'First month in advance, then monthly.' : q.p.id === 'collected' ? 'Paid when ordered.' : `${money(q.total * S.deposit / 100)} holds the date. The rest is due a week before.`;
+  $('o-deposit').textContent = dep;
+  $('o-lines').innerHTML = q.lines.map(l => `<tr><td>${esc(l[0])}</td><td class="n">${esc(money(l[1]))}</td></tr>`).join('') +
+    `<tr class="sum"><td>Total</td><td class="n">${esc(money(q.total))}</td></tr>`;
+
+  const ok1 = q.multiple >= 4, ok2 = q.perHour >= S.wage;
+  const pct = Math.min(100, Math.max(0, q.perHour / (S.wage * 2) * 100));
+  $('o-checks').innerHTML = `
+    <div class="chk ${ok1 ? 'ok' : 'no'}"><b>${ok1 ? '✓' : '✕'}</b><div><strong>${q.multiple >= 99 ? 'No materials or mileage' : q.multiple.toFixed(1) + '× materials and mileage'}</strong>
+      <div class="small mute">Needs 4× or more. Materials about ${esc(money(q.mat))}, mileage ${esc(money(q.mileage))}.</div></div></div>
+    <div class="chk ${ok2 ? 'ok' : 'no'}"><b>${ok2 ? '✓' : '✕'}</b><div><strong>${esc(money(q.perHour))} an hour</strong>
+      <div class="small mute">Keeps ${esc(money(q.keep))} over ${q.hours.toFixed(1)} hours, driving included. Target ${esc(money(S.wage))}.</div>
+      <div class="meter ${ok2 ? '' : 'no'}" aria-hidden="true"><i style="width:${pct}%"></i><s style="left:50%"></s></div></div></div>`;
+  let v = ok1 && ok2 ? 'This one pays. Send it.' : '';
+  if (!ok2) {
+    const need = q.hours * S.wage - q.keep;
+    v = `Short by about ${money(need / (1 - S.card))}. ` + (q.p.tear === 'opt' && !q.tear ? 'Teardown is off, which is fine, but ' : '') +
+      (q.p.id === 'tideline' && q.feet < 15 ? 'a short garland might be better as Collected, or ' : '') + 'raise the price, add the travel or teardown fee, or offer Collected instead.';
+  } else if (!ok1) v = q.mileage > q.mat ? 'It pays by the hour, but the drive is most of the cost. Check the travel fee for this zone.' : 'It pays by the hour, but materials are heavy. Check the stock estimate.';
+  if (q.p.id === 'pavilion' && q.days != null && q.days < 30) v = 'Too soon for The Pavilion: it needs 30 days, because the fire permit needs 15. ' + v;
+  $('o-verdict').textContent = v;
+  $('o-msg').textContent = message(q);
+  try { localStorage.setItem(LS + '-q', JSON.stringify(formState())); } catch (e) {}
+}
+
+function message(q) {
+  const name = $('q-name').value.trim(), occ = $('q-occasion').value.trim(), col = $('q-colours').value.trim();
+  const when = q.ev ? q.ev.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' }) : '';
+  const out = [];
+  out.push(`Hi${name ? ' ' + name : ''},`, '');
+  out.push(`Thank you for getting in touch${occ ? ' about ' + occ : ''}${when ? ' on ' + when : ''}. Here's what I'd suggest, and what it costs.`, '');
+  if (col) out.push(`The idea: ${col}.`, '');
+  q.lines.forEach(l => out.push(`${l[0]}: ${money(l[1])}`));
+  out.push(`Total: ${money(q.total)}`, '');
+  if (q.p.id === 'standing') out.push('The first month is paid in advance, then monthly. Skip a month with a week\'s notice.');
+  else if (q.p.id === 'collected') out.push('Paid when you order. Pick it up Friday or Saturday; hooks included.');
+  else out.push(`Half (${money(q.total * S.deposit / 100)}) holds the date, with a short agreement to sign. The rest is due a week before. If your plans change, the deposit moves to a new date once, with 30 days' notice.`);
+  if (q.p.travel && q.p.id !== 'collected') out.push('', 'Outdoors, I build for wind. If it\'s too strong on the day, we move it under cover; we\'ll agree the fallback when you book.');
+  out.push('', 'Everything is built with air, never released, and collected afterwards. It contains natural latex, so do tell me about any allergies.', '', 'If that works, reply and I\'ll send the agreement. Happy to adjust anything.', '', S.biz);
+  return out.join('\n');
+}
+
+const QIDS = ['q-piece', 'q-feet', 'q-finish', 'q-price', 'q-mat', 'q-hours', 'q-months', 'q-photog', 'q-zone', 'q-date', 'q-teardown', 'q-helium', 'q-adj', 'q-adjlabel', 'q-name', 'q-occasion', 'q-colours'];
+function formState() { const o = {}; QIDS.forEach(i => { const e = $(i); o[i] = e.type === 'checkbox' ? e.checked : e.value; }); return o; }
+function setForm(o) { QIDS.forEach(i => { if (o && i in o) { const e = $(i); if (e.type === 'checkbox') e.checked = !!o[i]; else e.value = o[i]; } }); }
+function resetForm() { setForm({ 'q-piece': 'tideline', 'q-feet': '20', 'q-finish': 'std', 'q-price': '', 'q-mat': '', 'q-hours': '', 'q-months': '3', 'q-photog': false, 'q-zone': 'z1', 'q-date': '', 'q-teardown': true, 'q-helium': '0', 'q-adj': '0', 'q-adjlabel': '', 'q-name': '', 'q-occasion': '', 'q-colours': '' }); render(); }
+
+// ---------- options ----------
+function fillSelects() {
+  const po = PIECES.map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join('');
+  $('q-piece').innerHTML = po; $('j-piece').innerHTML = '<option value="">Not decided</option>' + po;
+  const zo = Z.map(z => `<option value="${esc(z.id)}">${esc(z.name)}</option>`).join('');
+  const qz = $('q-zone').value, jz = $('j-zone').value;
+  $('q-zone').innerHTML = zo; $('j-zone').innerHTML = zo;
+  if (qz) $('q-zone').value = qz; if (jz) $('j-zone').value = jz;
+  $('j-status').innerHTML = STAGES.map(s => `<option>${s}</option>`).join('');
+  $('j-source').innerHTML = '<option value="">Not asked yet</option>' + SOURCES.map(s => `<option>${s}</option>`).join('');
+}
+
+// ---------- jobs ----------
+function jobList() { return [...jobs.entries()].map(([id, j]) => ({ id, ...j })); }
+function hoursWaiting(j) { return j.status === 'Enquiry' && !j.repliedAt && j.receivedAt ? (Date.now() - new Date(j.receivedAt)) / 36e5 : null; }
+function jobPerHour(j) {
+  if (!(j.actualHours > 0) || !(j.price > 0)) return null;
+  return (j.price - (j.actualMat || 0) - (j.actualMiles || 0) * S.mile - j.price * S.card) / j.actualHours;
+}
+function renderJobs() {
+  const all = jobList();
+  const groups = ['Open', ...STAGES, 'All'];
+  const count = g => all.filter(j => g === 'All' ? true : g === 'Open' ? ['Enquiry', 'Quoted', 'Booked'].includes(j.status) : j.status === g).length;
+  $('pipe').innerHTML = groups.map(g => `<button type="button" data-f="${g}" aria-pressed="${filter === g}">${g} ${count(g)}</button>`).join('');
+  const shown = all.filter(j => filter === 'All' ? true : filter === 'Open' ? ['Enquiry', 'Quoted', 'Booked'].includes(j.status) : j.status === filter)
+    .sort((a, b) => (a.eventDate || '9999').localeCompare(b.eventDate || '9999'));
+  $('joblist').innerHTML = shown.length ? shown.map(j => {
+    const w = hoursWaiting(j), ph = jobPerHour(j);
+    const pn = PIECES.find(p => p.id === j.piece)?.name || '';
+    return `<button type="button" class="job" data-id="${esc(j.id)}">
+      <span class="who">${esc(j.name || 'No name')}</span><span class="amt">${j.price ? esc(money(j.price)) : ''}</span>
+      <span class="meta"><span class="pill ${esc(j.status)}">${esc(j.status)}</span>${esc([pn, j.occasion].filter(Boolean).join(' · '))}</span>
+      <span class="meta" style="text-align:right">${esc(nice(j.eventDate))}</span>
+      ${w != null ? `<span class="meta late" style="grid-column:1/-1">Waiting ${w < 1 ? 'under an hour' : Math.floor(w) + ' hours'} for a reply</span>` : ''}
+      ${ph != null ? `<span class="meta" style="grid-column:1/-1">Earned ${esc(money(ph))} an hour</span>` : ''}
+    </button>`;
+  }).join('') : `<div class="empty">${all.length ? 'Nothing in this stage.' : 'No jobs yet. Price one on the Quote tab and save it, or add an enquiry as it comes in.'}</div>`;
+  const nw = all.filter(j => hoursWaiting(j) != null).length;
+  $('waiting').hidden = !nw; $('waiting').textContent = nw;
+}
+
+function openJob(id, seed) {
+  editing = id || null;
+  const j = id ? jobs.get(id) : (seed || { status: 'Enquiry', receivedAt: new Date().toISOString() });
+  $('d-title').textContent = id ? 'Job' : 'New enquiry';
+  $('j-name').value = j.name || ''; $('j-status').value = j.status || 'Enquiry'; $('j-occasion').value = j.occasion || '';
+  $('j-piece').value = j.piece || ''; $('j-date').value = j.eventDate || ''; $('j-zone').value = j.zone || 'z1';
+  $('j-price').value = j.price ?? ''; $('j-source').value = j.source || ''; $('j-contact').value = j.contact || '';
+  $('j-received').value = j.receivedAt ? localDT(new Date(j.receivedAt)) : ''; $('j-replied').value = j.repliedAt ? localDT(new Date(j.repliedAt)) : '';
+  $('j-hours').value = j.actualHours ?? ''; $('j-miles').value = j.actualMiles ?? ''; $('j-mat').value = j.actualMat ?? '';
+  $('j-asked').checked = !!j.reviewAsked; $('j-reviewed').checked = !!j.reviewLeft; $('j-notes').value = j.notes || '';
+  $('j-del').hidden = !id; perHourHint();
+  $('dlg').showModal();
+}
+function perHourHint() {
+  const ph = jobPerHour({ price: num($('j-price').value), actualHours: num($('j-hours').value), actualMiles: num($('j-miles').value), actualMat: num($('j-mat').value) });
+  $('j-perhour').textContent = ph == null ? 'Fill in hours and price after the job to see what it earned an hour.' : `This job earned ${money(ph)} an hour, after materials, mileage and card fees.`;
+}
+function readJob() {
+  const prev = editing ? jobs.get(editing) : {};
+  const iso = v => v ? new Date(v).toISOString() : null;
+  const st = $('j-status').value;
+  const j = {
+    name: $('j-name').value.trim(), status: st, occasion: $('j-occasion').value.trim(), piece: $('j-piece').value,
+    eventDate: $('j-date').value, zone: $('j-zone').value, price: num($('j-price').value) || null, source: $('j-source').value,
+    contact: $('j-contact').value.trim(), receivedAt: iso($('j-received').value), repliedAt: iso($('j-replied').value),
+    actualHours: num($('j-hours').value) || null, actualMiles: num($('j-miles').value) || null, actualMat: num($('j-mat').value) || null,
+    reviewAsked: $('j-asked').checked, reviewLeft: $('j-reviewed').checked, notes: $('j-notes').value.trim(),
+    quote: prev.quote || null, bookedAt: prev.bookedAt || null, doneAt: prev.doneAt || null, updatedAt: new Date().toISOString()
+  };
+  if (st === 'Booked' && !j.bookedAt) j.bookedAt = new Date().toISOString();
+  if (st === 'Done' && !j.doneAt) j.doneAt = new Date().toISOString();
+  if (['Quoted', 'Booked', 'Done'].includes(st) && !j.repliedAt) j.repliedAt = new Date().toISOString();
+  return j;
+}
+async function putJob(id, j) {
+  jobs.set(id, j); lsSave(); renderAll();
+  if (db) { try { await db.doc('jobs/' + id).set(j); } catch (e) { toast('Saved here, but not synced: ' + (e.message || 'offline')); } }
+}
+async function delJob(id) {
+  jobs.delete(id); lsSave(); renderAll();
+  if (db) { try { await db.doc('jobs/' + id).delete(); } catch (e) { toast('Removed here, but not synced'); } }
+}
+const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+
+// ---------- Monday ----------
+function weekStart() { const d = today(); const k = (d.getDay() + 6) % 7; d.setDate(d.getDate() - k); return d; }
+function renderMonday() {
+  const all = jobList(), ws = weekStart(), we = new Date(ws); we.setDate(ws.getDate() + 7);
+  const inWeek = t => t && new Date(t) >= ws && new Date(t) < we;
+  $('m-week').textContent = 'Week of ' + ws.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+  const enq = all.filter(j => inWeek(j.receivedAt));
+  const bySrc = {}; enq.forEach(j => { const s = j.source || 'Not asked yet'; bySrc[s] = (bySrc[s] || 0) + 1; });
+  const mx = Math.max(1, ...Object.values(bySrc));
+  const since = new Date(); since.setDate(since.getDate() - 30);
+  const waits = all.filter(j => j.receivedAt && j.repliedAt && new Date(j.receivedAt) >= since).map(j => (new Date(j.repliedAt) - new Date(j.receivedAt)) / 36e5).sort((a, b) => a - b);
+  const med = waits.length ? waits[Math.floor((waits.length - 1) / 2)] : null;
+  const booked = all.filter(j => inWeek(j.bookedAt));
+  const monthAgo = new Date(); monthAgo.setDate(monthAgo.getDate() - 30);
+  const bookedMonth = all.filter(j => j.bookedAt && new Date(j.bookedAt) >= monthAgo && j.price);
+  const avg = bookedMonth.length ? bookedMonth.reduce((a, j) => a + j.price, 0) / bookedMonth.length : null;
+  const done = all.filter(j => j.status === 'Done' && jobPerHour(j) != null).sort((a, b) => (b.doneAt || '').localeCompare(a.doneAt || '')).slice(0, 5);
+  const box = (t, big, body) => `<div class="card"><h3>${t}</h3><div class="big">${big}</div>${body}</div>`;
+  $('five').innerHTML = [
+    box('1. Enquiries this week', enq.length, enq.length ? `<div class="bars">${Object.entries(bySrc).sort((a, b) => b[1] - a[1]).map(([s, n]) =>
+      `<div class="bar"><span>${esc(s)}</span><span style="width:${n / mx * 100}%"></span><span>${n}</span></div>`).join('')}</div>` : '<p class="mute small">None logged yet this week.</p>'),
+    box('2. Hours to reply', med == null ? '–' : med < 1 ? '<1' : Math.round(med), `<p class="mute small">${med == null ? 'Median over the last 30 days, once replies are logged.' : 'Median over the last 30 days. Aim for under 24.'}</p>`),
+    box('3. Booked this week', booked.length, `<p class="mute small">${avg == null ? 'Average price shows once jobs are booked.' : 'Average price over 30 days: ' + esc(money(avg))}</p>`),
+    box('4. Earned an hour', done.length ? esc(money(done.reduce((a, j) => a + jobPerHour(j), 0) / done.length)) : '–',
+      done.length ? `<div class="bars">${done.map(j => { const v = jobPerHour(j); return `<div class="bar"><span>${esc(j.name)}</span><span style="width:${Math.min(100, Math.max(2, v / (S.wage * 2) * 100))}%;background:${v >= S.wage ? 'var(--good)' : 'var(--accent)'}"></span><span>${esc(money(v))}</span></div>`; }).join('')}</div><p class="mute small" style="margin-top:8px">Last ${done.length} finished jobs. Target ${esc(money(S.wage))}.</p>` : '<p class="mute small">Log hours, miles and materials on finished jobs.</p>'),
+    box('5. Google reviews', reviews || 0, `<p class="mute small">${all.filter(j => j.reviewAsked && !j.reviewLeft).length} asked and still to come. Update the total on the Prices tab.</p>`)
+  ].join('');
+  const wl = all.filter(j => hoursWaiting(j) != null).sort((a, b) => hoursWaiting(b) - hoursWaiting(a));
+  $('m-waiting').innerHTML = wl.length ? wl.map(j => `<button type="button" class="job" data-id="${esc(j.id)}" style="margin-bottom:8px"><span class="who">${esc(j.name || 'No name')}</span><span class="late">${Math.floor(hoursWaiting(j))} h</span><span class="meta">${esc([j.occasion, nice(j.eventDate)].filter(Boolean).join(' · '))}</span></button>`).join('') : '<p class="mute">Everyone has had a reply.</p>';
+}
+
+// ---------- settings ----------
+function renderSettings() {
+  $('s-fields').innerHTML = SFIELDS.map(([k, l, t]) => `<div class="field"><label for="s-${k}">${esc(l)}</label><input id="s-${k}" type="${t || 'number'}" ${t ? '' : 'inputmode="decimal" step="any"'} value="${esc(S[k])}"></div>`).join('');
+  $('z-fields').innerHTML = Z.map((z, i) => `<fieldset><legend>${esc(z.name)}</legend><div class="row">
+    <div class="field"><label for="z${i}-fee">Travel fee ($)</label><input id="z${i}-fee" type="number" inputmode="decimal" value="${esc(z.fee)}"></div>
+    <div class="field"><label for="z${i}-min">Minimum ($)</label><input id="z${i}-min" type="number" inputmode="decimal" value="${esc(z.min)}"></div>
+    <div class="field"><label for="z${i}-tear">Teardown ($)</label><input id="z${i}-tear" type="number" inputmode="decimal" value="${esc(z.tear)}"></div>
+    <div class="field"><label for="z${i}-miles">Miles each way</label><input id="z${i}-miles" type="number" inputmode="decimal" value="${esc(z.miles)}"></div>
+    <div class="field"><label for="z${i}-hours">Drive hours each way</label><input id="z${i}-hours" type="number" inputmode="decimal" step="0.1" value="${esc(z.hours)}"></div>
+  </div></fieldset>`).join('');
+  $('s-reviews').value = reviews || 0;
+}
+async function saveSettings() {
+  SFIELDS.forEach(([k, , t]) => { const v = $('s-' + k).value; S[k] = t ? (v.trim() || DEF[k]) : num(v, DEF[k]); });
+  Z = Z.map((z, i) => ({ ...z, fee: num($(`z${i}-fee`).value, z.fee), min: num($(`z${i}-min`).value, z.min), tear: num($(`z${i}-tear`).value, z.tear), miles: num($(`z${i}-miles`).value, z.miles), hours: num($(`z${i}-hours`).value, z.hours) }));
+  reviews = Math.max(0, Math.round(num($('s-reviews').value)));
+  lsSave(); fillSelects(); renderAll(); toast('Prices saved');
+  if (db) { try { await db.doc('settings/main').set({ S, Z, reviews }); } catch (e) { toast('Saved here, but not synced'); } }
+}
+
+// ---------- routing ----------
+const TABS = ['quote', 'jobs', 'monday', 'settings'];
+function route() {
+  const t = TABS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'quote';
+  TABS.forEach(x => { $('v-' + x).hidden = x !== t; document.querySelector(`[data-tab=${x}]`).toggleAttribute('aria-current', x === t); if (x === t) document.querySelector(`[data-tab=${x}]`).setAttribute('aria-current', 'page'); });
+  if (t === 'settings') renderSettings();
+}
+function renderAll() { render(); renderJobs(); renderMonday(); }
+
+// ---------- events ----------
+$('v-quote').addEventListener('input', render);
+$('v-quote').addEventListener('change', render);
+$('b-reset').addEventListener('click', resetForm);
+$('b-copy').addEventListener('click', async () => { try { await navigator.clipboard.writeText(message(quote())); toast('Quote message copied'); } catch (e) { $('o-msg').closest('details').open = true; toast('Copy was blocked: select the message below'); } });
+$('b-save').addEventListener('click', () => {
+  const q = quote();
+  openJob(null, { status: 'Quoted', name: $('q-name').value.trim(), occasion: $('q-occasion').value.trim(), piece: q.p.id, eventDate: $('q-date').value, zone: q.z.id, price: Math.round(q.total), receivedAt: new Date().toISOString(), notes: $('q-colours').value.trim() });
+  editing = null; pendingQuote = { lines: q.lines, total: q.total, perHour: Math.round(q.perHour) };
+});
+let pendingQuote = null;
+$('b-new').addEventListener('click', () => { pendingQuote = null; openJob(null); });
+document.addEventListener('click', e => { const b = e.target.closest('.job'); if (b) openJob(b.dataset.id); const f = e.target.closest('#pipe button'); if (f) { filter = f.dataset.f; renderJobs(); } });
+$('d-close').addEventListener('click', () => $('dlg').close());
+$('j-repliednow').addEventListener('click', () => { $('j-replied').value = localDT(new Date()); if ($('j-status').value === 'Enquiry') $('j-status').value = 'Quoted'; });
+['j-price', 'j-hours', 'j-miles', 'j-mat'].forEach(i => $(i).addEventListener('input', perHourHint));
+$('jobform').addEventListener('submit', e => {
+  e.preventDefault(); if (!$('j-name').value.trim()) { $('j-name').focus(); return; }
+  const id = editing || newId(); const j = readJob(); if (!editing && pendingQuote) j.quote = pendingQuote;
+  pendingQuote = null; $('dlg').close(); putJob(id, j); toast('Saved');
+});
+$('j-del').addEventListener('click', () => { if (editing && $('j-del').dataset.armed) { const id = editing; $('dlg').close(); delJob(id); toast('Deleted'); } else { $('j-del').dataset.armed = 1; $('j-del').textContent = 'Tap again to delete'; } });
+$('dlg').addEventListener('close', () => { delete $('j-del').dataset.armed; $('j-del').textContent = 'Delete'; });
+$('b-sset').addEventListener('click', saveSettings);
+$('b-sdef').addEventListener('click', () => { S = { ...DEF, biz: S.biz }; Z = DZONES.map(z => ({ ...z })); renderSettings(); toast('Plan numbers restored. Save to keep them.'); });
+addEventListener('hashchange', route);
+
+// ---------- boot ----------
+lsLoad(); fillSelects();
+try { const f = JSON.parse(localStorage.getItem(LS + '-q') || 'null'); if (f) setForm(f); else resetForm(); } catch (e) { resetForm(); }
+route(); renderAll();
+setInterval(() => { renderJobs(); renderMonday(); }, 60000);
+
+(async () => {
+  const c = window.claude; if (!c?.use) return;
+  let d; try { d = await c.use('db'); } catch (e) { d = null; }
+  if (!d) { $('sync').textContent = 'Saved on this device only'; return; }
+  db = d; $('sync').textContent = 'Connecting…';
+  const timer = setTimeout(() => { $('sync').textContent = 'Slow to connect; saving here for now'; }, 10000);
+  let first = true;
+  db.collection('jobs').onSnapshot(snap => {
+    clearTimeout(timer);
+    const local = new Map(jobs); jobs = new Map(); snap.docs.forEach(s => jobs.set(s.id, { ...s.data() }));
+    // carry up anything made on this device before it connected
+    if (first && !snap.metadata?.fromCache) { first = false; local.forEach((j, id) => { if (!jobs.has(id)) { jobs.set(id, j); db.doc('jobs/' + id).set(j).catch(() => {}); } }); }
+    lsSave(); renderJobs(); renderMonday(); $('sync').textContent = 'Saved and synced';
+  }, err => { clearTimeout(timer); $('sync').textContent = 'Not synced: ' + (err?.message || 'no access'); });
+  db.doc('settings/main').onSnapshot(s => { if (s.exists) { const v = s.data(); S = { ...DEF, ...(v.S || {}) }; if (v.Z) Z = v.Z.map(z => ({ ...z })); reviews = v.reviews || 0; lsSave(); fillSelects(); renderAll(); if (!$('v-settings').hidden && !document.activeElement?.closest('#v-settings')) renderSettings(); } }, () => {});
+})();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "print-kit",
+  "private": true,
+  "type": "module",
+  "description": "Builds the print kit's PDFs. Run: npm install, then node build.mjs --name \"Business name\"",
+  "dependencies": {
+    "@fontsource/fraunces": "5.2.8",
+    "@fontsource/inter": "5.2.8",
+    "qrcode": "1.5.4"
+  }
+}
