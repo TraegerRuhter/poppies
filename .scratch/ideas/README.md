@@ -14,6 +14,10 @@ It's raw material for the owner and for the offering-model map
 | `research/04-reviews-and-local-marketing.md` | Reviews, Google Business Profile, wedding directories, social formats, referrals |
 | `research/05-explainers-and-customer-questions.md` | What customers don't understand, and the explainers and tools that would answer them |
 | `research/06-gaps-regulation-sustainability.md` | What's missing in the space, balloon laws and environmental criticism, helium |
+| `research/13-customer-journeys.md` | How couples, rental guests and coast businesses find and choose a vendor, and what loses them |
+| `research/14-phone-photo-guide.md` | Photographing installs on a phone: light, framing for the site's slots, the time-lapse, when to hire |
+| `research/15-grants-and-support.md` | The SBDC, tourism and arts grants, loans and free support in Lincoln County |
+| `research/16-partners-venues-and-dates.md` | Property managers, venue rules and contacts, and 2027 event and bridal-show dates |
 | `ideas.md` | **Start here.** 131 ideas, each triaged, with the top ten up front, plus 12 parked |
 | `brainstorm.md` | Claude's unfiltered brainstorm (65 ideas), merged into `ideas.md` |
 | `page.html` | The same list as a filterable page, published as a private artifact: https://claude.ai/artifact/J3XxwNaYN31tysYFjM5QRk. Regenerate with `page-src/` after editing `ideas.md` |

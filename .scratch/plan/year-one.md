@@ -95,4 +95,4 @@ teardown.
 | End of June | Jobs average under $45 an hour | Raise the minimum to $600 and the garland to $30 a foot |
 | End of September | No holiday lobby sold | Offer one resort a lobby at cost for the photographs, and sell from those next August |
 | Any month | More than three installs a week for three weeks running | Raise prices 10%, and line up the helper |
-| December | Fewer than 5 weddings booked for next summer | Take a table at one valley bridal show in January |
+| December | Fewer than 5 weddings booked for next summer | Take a table at one valley bridal show: Eugene in February or Salem in March (Bend and Portland fill earlier) |

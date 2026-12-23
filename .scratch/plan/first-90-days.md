@@ -19,15 +19,24 @@ there are photos.
 The holidays are slow for everyone, which makes this a good time for the
 desk work.
 
-- ★ **Check the name.** Look up USPTO serial 98162236 (POPPIE) at
-  tsdr.uspto.gov, and search the Oregon Secretary of State business registry
-  for "Poppies". If POPPIE is live, book one hour with a trademark lawyer
-  before anything else.
+- ★ **Book the trademark attorney hour.** Checked on 23 December: POPPIE is
+  live. It was registered in May 2024 for balloon decor, by a California
+  studio. Bring the seven questions in `../naming/2026-12-trademark-check.md`.
+  Buy nothing under the name until the answer is in. If she needs a new name,
+  that file has a shortlist that passed quick checks.
+- **Search the Oregon business registry by hand** for the name (it blocks
+  automated searches).
+- **Call the Newport Chamber (541-265-8801) in the first week of January**
+  about the 50th Seafood & Wine Festival, 25–28 February. Vendor booths have
+  probably closed, so ask about the waitlist and a decor piece
+  (`../ideas/research/16`).
 - **Answer the twelve calls** in `decisions-for-her.md`. Twenty minutes, on
   the plan page.
-- **Book the free session** at the Oregon Coast Community College Small
-  Business Development Center for the first week of January. Bring
-  `the-plan.md` and the startup checklist.
+- **Book the free session** at the Oregon Coast Small Business Development
+  Center (541-994-4166, Lincoln City) for the first week of January. Bring
+  `the-plan.md` and the startup checklist. Ask about the $200 year-long
+  management course and the Lighthouse Fund's small grants for licences and
+  training (`../ideas/research/15`).
 - **Phone-check three facts** once offices reopen: is Float Balloon Bar in
   Lincoln City open and would it partner; what Oregon Coast Event Rental
   charges for a 20×40 tent; what Salem Balloons and Flowers charges to come to
@@ -38,7 +47,7 @@ desk work.
 ## 5–18 January: make it official
 
 - ★ **Register.** Sole proprietor or LLC (the SBDC will help choose), the
-  assumed business name, an EIN, a business bank account. About $50–150.
+  assumed business name once the name is settled, an EIN, a business bank account. About $50–150.
 - **Insurance.** $1M/$2M general liability as a decor installer, with the
   tent disclosed. Ask about same-day certificates naming a venue.
 - **Home-city business licence.**
@@ -91,9 +100,10 @@ her.
 - **Tell everyone she knows.** A short personal note with the site link and
   one photo. The first five jobs usually come from people who already like
   you.
-- **Pitch three property managers** before spring-break bookings fill. Use
-  the Arrival photos and the one-page offer in
-  `../ideas/drafts/partner-outreach.md`.
+- **Pitch three property managers** before spring-break bookings fill:
+  iTrip Central Oregon Coast first, then Meredith and Oregon Beach Vacations.
+  The emails and the one-pager are in `../kit/`. Agree each one's turnover
+  window and who handles the door.
 - Dev: publish the four explainers as guides, the "how it works" page and
   the FAQ.
 
@@ -105,7 +115,8 @@ her.
   planner. Everyone gets the images, and they become the wedding pages in
   April.
 - **Pitch one public piece** for the June kite festival to Explore Lincoln
-  City. March is when they plan.
+  City and Chinook Winds together; the 2026 festivals moved to Chinook Winds.
+  March is when they plan. Not the aquarium: it doesn't allow balloons.
 - **Walk into ten shops** with a mocked-up photo of each one's window, and
   offer The Standing Order from April.
 

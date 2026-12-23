@@ -32,3 +32,13 @@ answer questions: see `page.html`, published as a private artifact (link in
 All of that research rests on search snippets. Anything marked *check* in the
 plan needs a phone call before money rides on it. The scenarios are examples,
 not forecasts.
+
+## Added 23 December
+
+| File | What it is |
+| --- | --- |
+| `contract-draft.md` | The client agreement, in plain English, for one Oregon lawyer's review. Variants for The Arrival and The Pavilion |
+| `policies.md` | The customer-facing terms; also the draft `/policies` page on the site |
+
+The tools she'll use (the studio desk, the window mock-up) are in
+`../tools/`; the print kit, pitches and content pack are in `../kit/`.

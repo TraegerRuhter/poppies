@@ -102,8 +102,8 @@ anything else does per hour.
   calendar half full by December.
 
 **The art runs through all three.** Her figure sculpture is the thing no
-rival can copy. One public piece each season (a kite festival, the aquarium,
-a library) keeps Poppies in front of the whole coast for the price of a day's
+rival can copy. One public piece each season (a kite festival, a gallery,
+a library; not the aquarium, which bans balloons) keeps Poppies in front of the whole coast for the price of a day's
 work.
 
 ## The year
@@ -146,7 +146,9 @@ vehicle. The first four jobs pay back the lean version.
 
 `job-playbook.md` has the full routine. The rules that matter most:
 
-- **Reply within 24 hours, "no" included.** Rivals ghost people.
+- **Reply within three working hours where she can, 24 at most, "no"
+  included.** Rivals ghost people, and many couples book whoever answers
+  first (`../ideas/research/13`).
 - **Two checks on every quote:** the price is at least 4× materials plus
   mileage, and it pays her $45 an hour or more with the driving counted.
 - **No more than three installs a week** while she works alone.
@@ -171,7 +173,7 @@ Looked at every Monday. All five fit on a card on the fridge.
 
 | Risk | What the plan does about it |
 | --- | --- |
-| **The name.** POPPIE is reportedly a registered trademark for balloon design | Check it this week, before the domain, signs or filings. A lawyer's hour if it's live. The site holds the name in one setting, so a change costs minutes |
+| **The name.** POPPIE is a live federal trademark for balloon decor (checked 23 Dec 2026) | An attorney's hour before the domain, signs or filings. Plan on a new name unless they say it's safe; a shortlist is in `../naming/2026-12-trademark-check.md`. The site holds the name in one setting, so a change costs minutes |
 | **Wind and salt air** | Air-filled, weighted designs. A published "we move indoors above this wind speed" rule. The tent as the fallback |
 | **Too much work for one person** | The three-a-week cap, the minimum, and prices that rise before hours do. A helper at the Strong scenario |
 | **A quiet winter** | The standing-work engine exists for this. It's sold in August |

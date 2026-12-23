@@ -9,7 +9,7 @@ saved.
 
 | # | The call | Recommendation | Why |
 | --- | --- | --- | --- |
-| 1 | **Do we keep the name if the POPPIE trademark is live?** | Check first. Keep "Poppies" only if a lawyer says it's safe | The same services, a near-identical word. A forced rename after signs and a domain costs far more than an hour's advice now |
+| 1 | **POPPIE is a live trademark for balloon decor (checked 23 Dec). Do we rename?** | Ask a trademark attorney this week. Plan on a new name unless they say "Poppies" is safe | Same services, a near-identical word, registered in 2024. A forced rename after signs and a domain costs far more than an hour of advice now. Shortlist: `../naming/2026-12-trademark-check.md` |
 | 2 | **Alone, or with a helper?** | Alone for year one, with a named helper on call for tent days | The tent needs two people. Everything else on the menu is sized for one |
 | 3 | **Do we publish prices?** | Yes, as "from" prices | No coast rival does. It filters out the $75 enquiries before they cost her an evening |
 | 4 | **Is $500 the minimum?** | Yes inside Lincoln County, with The Arrival, Collected and The Standing Order as the lower-priced doors | A coast job takes most of a day. Below $500 it pays less than $45 an hour |
