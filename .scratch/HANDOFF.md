@@ -53,6 +53,11 @@ month, three money scenarios, the first 90 days and a job playbook. Start at
 - **Numbers:** `plan/numbers.py`. The arch moved from $450 to $550 because
   the model showed $450 pays under $45 an hour.
 - **Website ticket 05 stays blocked** until she agrees the menu.
+- **Re-dated 2026-12-23.** Nothing in the first 90 days had started by
+  then, so `plan/first-90-days.md`, `year-one.md` and the page now run from
+  23 December to the end of March. Valentine's is a small push to people she
+  knows; spring break is the first real selling season. No answers had been
+  saved on the page as of that date.
 
 ## Waiting on a decision
 

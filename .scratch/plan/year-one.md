@@ -1,6 +1,6 @@
 # Year one, month by month
 
-December 2026 to December 2027. Each month has one launch, one thing sold
+December 2026 to December 2027, re-dated on 23 December 2026 after the start slipped six weeks. Each month has one launch, one thing sold
 ahead, and a job count from the **Expected** scenario (100 jobs and 36
 monthly shop visits). Coast event dates come from
 `../ideas/drafts/twelve-month-calendar.md` and move year to year; confirm
@@ -11,11 +11,11 @@ arrives.**
 
 | Month | Launch this month | Sell ahead | Jobs | Shops on order |
 | --- | --- | --- | --- | --- |
-| **Dec 2026** | Three portfolio pieces; the contract | Valentine's, to friends and family | 1 | 0 |
-| **Jan** | Site with prices; Google profile; listings | The Arrival, to property managers for spring break | 2 | 0 |
-| **Feb** | The Arrival and The Question, for Valentine's | Kite festival piece, to Explore Lincoln City | 4 | 0 |
-| **Mar** | **Styled shoot.** The Standing Order | Proms and graduations, to schools and parents | 5 | 2 |
-| **Apr** | Wedding pages, with the shoot's photos. **Wedding-pro mixer in the tent** | Summer weddings: last call | 7 | 2 |
+| **Dec 2026** | The name check; her twelve calls | Nothing yet | 0 | 0 |
+| **Jan** | Registered and insured; three portfolio pieces; the contract | Valentine's, to friends and family | 1 | 0 |
+| **Feb** | A small Valentine's. Google profile, listings, the domain | The Arrival, to property managers for spring break | 3 | 0 |
+| **Mar** | Spring break. **Styled shoot** | Kite festival piece; proms and graduations; The Standing Order from April | 5 | 0 |
+| **Apr** | Wedding pages, with the shoot's photos. **Wedding-pro mixer in the tent**. The Standing Order | Summer weddings: last call | 7 | 2 |
 | **May** | Collected, on Fridays and Saturdays. Graduation pieces | Hotel concierge cards for summer | 9 | 3 |
 | **Jun** | **The Pavilion.** Kite festival public piece | Reunions and milestone birthdays in rentals | 12 | 3 |
 | **Jul** | Case-study pages for the best installs | Nothing new. Reply fast, collect reviews | 14 | 3 |
@@ -24,7 +24,11 @@ arrives.**
 | **Oct** | Proposal pages, one per town | Engagement-season proposals; next summer's weddings | 7 | 5 |
 | **Nov** | Holiday lobbies go in. Gift certificates | New Year's Eve, to resorts and restaurants | 6 | 5 |
 | **Dec 2027** | The year's Impact Note: balloons used, none released | Next year's venue visits | 8 | 6 |
-| **Total** | | | **100** | **36 visits** |
+| **Total** | | | **96** | **34 visits** |
+
+The total is four jobs and two shop visits under the expected scenario,
+because the start slipped. The scenarios below are for a full year of
+operation, so they're unchanged.
 
 ## What the year earns
 

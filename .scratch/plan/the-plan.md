@@ -1,6 +1,6 @@
 # The Poppies plan
 
-2026-11-11. One plan, built from everything in `.scratch/`: twelve research
+2026-11-11, re-dated 2026-12-23. One plan, built from everything in `.scratch/`: twelve research
 streams, 172 ideas, the pricing proposal and the break-even model. The earlier
 work laid out options. **This document picks.** Every pick is a recommendation
 for the owner to overrule, and the twelve calls that are hers alone are in
@@ -110,12 +110,12 @@ work.
 
 | Season | The job | What "done" looks like |
 | --- | --- | --- |
-| **Now to February** | Get legal, get photographed, get found | Trademark cleared, registered, insured. 30 photos. Site live with prices. Google profile live. First 5 paid jobs and 5 reviews |
-| **March to May** | Open the celebrations engine | 3 property managers signed. Styled shoot done. Proms and graduations. Wedding-pro mixer in the tent. 15 reviews |
+| **Now to March** | Get legal, get photographed, get found, then sell spring break | Trademark cleared, registered, insured. 30 photos. Site live with prices. Google profile live. 3 property managers signed. First 5 paid jobs and 5 reviews |
+| **April to May** | Open the celebrations engine fully | Styled shoot photos on the wedding pages. Proms and graduations. Wedding-pro mixer in the tent. 15 reviews |
 | **June to September** | Harvest, and sell winter | 2–3 installs a week. First Pavilions. Holiday lobbies and shop orders sold by end of September |
 | **October to December** | Standing work, and book next year | 4 shops on order, 2 lobbies in. 30+ reviews. Next summer half booked |
 
-The week-by-week version of the first season is in `first-90-days.md`. The
+The stretch-by-stretch version of the first season, re-dated to run from 23 December to the end of March, is in `first-90-days.md`. The
 month-by-month year, with numbers, is in `year-one.md`.
 
 ## The money

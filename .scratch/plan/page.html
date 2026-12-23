@@ -1,5 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>The Poppies Plan</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A business plan for a small balloon installation studio, set as one long reading page. It covers a named service menu with prices, three lines of work in order, a month-by-month first year, three money scenarios with a chart of earnings per hour, a 90-day checklist to tick off, and a set of decisions answered by tapping buttons. Warm neutral page with a balloon garland drawing at the top.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
 <style>
   /* Layout: one reading column in the site's own identity; tables and the menu grid widen to a second measure. */
@@ -24,6 +29,8 @@
     --good: #7fc09a; color-scheme: dark;
   }
   * { box-sizing: border-box; }
+  html { padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  [hidden] { display: none !important; }
   body {
     background: var(--ground); color: var(--ink);
     font: 400 1.0625rem/1.6 var(--body);
@@ -157,7 +164,8 @@
   footer { margin-top: 5rem; padding-top: 1.5rem; border-top: 1px solid var(--line); font-size: 0.9rem; color: var(--ink-muted); }
   @media (prefers-reduced-motion: no-preference) { .choices button, nav.jump a, .bar-row .fill { transition: background-color 150ms, border-color 150ms, color 150ms; } }
 </style>
-
+</head>
+<body>
 <header class="read">
   <svg class="garland" viewBox="0 0 480 84" role="img" aria-label="A garland of balloons">
     <g fill="var(--support)" opacity="0.38">
@@ -170,7 +178,7 @@
     </g>
     <g fill="var(--accent)"><circle cx="186" cy="30" r="9"/><circle cx="388" cy="30" r="7"/></g>
   </svg>
-  <p class="eyebrow">A plan for Poppies · November 2026</p>
+  <p class="eyebrow">A plan for Poppies · Updated December 2026</p>
   <h1>The balloon studio that lives on the coast.</h1>
   <p class="lede" style="margin-top:1.5rem">This is one plan for the whole business: what Poppies sells, what it charges, how the first year goes, and what it earns. It's built from twelve rounds of market research and 172 ideas. The research laid out options. This picks.</p>
   <p>Every pick is a recommendation, and you can overrule any of them. Twelve of them are yours alone to make. They're at the end, and you can answer them right on this page.</p>
@@ -241,8 +249,8 @@
     <h2>Sell each season three months before it arrives.</h2>
   </div>
   <div class="seasons">
-    <div class="season"><span class="span">Now to February</span><h3>Get legal, get photographed, get found</h3><p>Name cleared, registered, insured. 30 photographs. Prices on the site. First 5 paid jobs and 5 reviews.</p></div>
-    <div class="season"><span class="span">March to May</span><h3>Open the first engine</h3><p>Three property managers signed. The styled shoot. Proms and graduations. The wedding gathering in the tent.</p></div>
+    <div class="season"><span class="span">Now to March</span><h3>Get legal, get photographed, get found</h3><p>Name cleared, registered, insured. 30 photographs. Prices on the site. Spring break sold through three property managers. First 5 paid jobs and 5 reviews.</p></div>
+    <div class="season"><span class="span">April to May</span><h3>Open the first engine fully</h3><p>Wedding pages with the styled shoot's photographs. Proms and graduations. The wedding gathering in the tent.</p></div>
     <div class="season"><span class="span">June to September</span><h3>Harvest, and sell winter</h3><p>Two to three installs a week. The first Pavilions. Holiday lobbies and shop orders sold by the end of September.</p></div>
     <div class="season"><span class="span">October to December</span><h3>Standing work, and next year</h3><p>Four shops on order, two lobbies in. More than 30 reviews. Next summer half booked.</p></div>
   </div>
@@ -250,11 +258,11 @@
     <table class="year">
       <thead><tr><th>Month</th><th>Launch</th><th>Sell ahead</th><th class="n">Jobs</th><th class="n">Shops</th></tr></thead>
       <tbody>
-        <tr><td>Dec 2026</td><td>Three portfolio pieces; the contract</td><td>Valentine's, to friends and family</td><td class="n">1</td><td class="n">0</td></tr>
-        <tr><td>January</td><td>Site with prices; Google profile</td><td>The Arrival, to property managers</td><td class="n">2</td><td class="n">0</td></tr>
-        <tr><td>February</td><td>The Arrival and The Question, for Valentine's</td><td>A kite festival piece</td><td class="n">4</td><td class="n">0</td></tr>
-        <tr><td>March</td><td>The styled shoot. The Standing Order</td><td>Proms and graduations</td><td class="n">5</td><td class="n">2</td></tr>
-        <tr><td>April</td><td>Wedding pages. The gathering in the tent</td><td>Summer weddings, last call</td><td class="n">7</td><td class="n">2</td></tr>
+        <tr><td>Dec 2026</td><td>The name check; your twelve calls</td><td>Nothing yet</td><td class="n">0</td><td class="n">0</td></tr>
+        <tr><td>January</td><td>Registered and insured; three portfolio pieces</td><td>Valentine's, to friends and family</td><td class="n">1</td><td class="n">0</td></tr>
+        <tr><td>February</td><td>A small Valentine's. Google profile; the domain</td><td>The Arrival, to property managers</td><td class="n">3</td><td class="n">0</td></tr>
+        <tr><td>March</td><td>Spring break. The styled shoot</td><td>A kite festival piece; proms; shop orders</td><td class="n">5</td><td class="n">0</td></tr>
+        <tr><td>April</td><td>Wedding pages. The gathering in the tent. The Standing Order</td><td>Summer weddings, last call</td><td class="n">7</td><td class="n">2</td></tr>
         <tr><td>May</td><td>Collected, on Fridays and Saturdays</td><td>Hotel concierge cards</td><td class="n">9</td><td class="n">3</td></tr>
         <tr><td>June</td><td>The Pavilion. The kite festival piece</td><td>Reunions in rental houses</td><td class="n">12</td><td class="n">3</td></tr>
         <tr><td>July</td><td>Stories of the best installs</td><td>Nothing new. Reply fast, collect reviews</td><td class="n">14</td><td class="n">3</td></tr>
@@ -263,11 +271,11 @@
         <tr><td>October</td><td>Proposal pages, one per town</td><td>Engagement season; next summer</td><td class="n">7</td><td class="n">5</td></tr>
         <tr><td>November</td><td>Holiday lobbies go in. Gift certificates</td><td>New Year's Eve</td><td class="n">6</td><td class="n">5</td></tr>
         <tr><td>Dec 2027</td><td>The year's note: balloons used, none released</td><td>Next year's venue visits</td><td class="n">8</td><td class="n">6</td></tr>
-        <tr class="total"><td>The year</td><td></td><td></td><td class="n">100</td><td class="n">36 visits</td></tr>
+        <tr class="total"><td>The year</td><td></td><td></td><td class="n">96</td><td class="n">34 visits</td></tr>
       </tbody>
     </table>
   </div>
-  <p class="small muted" style="margin-top:0.9rem">Job counts are the expected scenario below. "Shops" is how many are on a Standing Order that month.</p>
+  <p class="small muted" style="margin-top:0.9rem">Job counts follow the expected scenario below, a little under it because the start moved six weeks later. "Shops" is how many are on a Standing Order that month.</p>
 </section>
 
 <section id="money" class="wide">
@@ -300,13 +308,14 @@
 
 <section id="ninety" class="read">
   <p class="eyebrow">The first 90 days</p>
-  <h2>From today to Valentine's weekend.</h2>
+  <h2>From now to the end of March.</h2>
+  <p>Re-dated on 23 December: the first version started in November. Valentine's is now a small push to people you know, and spring break is the first real selling season.</p>
   <p>The order is deliberate. Nothing is bought under the name until it's checked. Nothing is sold until you're insured. Nothing is pitched until there are photographs. Tick things off as they're done.</p>
   <p class="progress" id="progress"></p>
   <div id="phases"></div>
   <div class="scroll">
     <table>
-      <thead><tr><th>By day 90</th><th>Why it matters</th></tr></thead>
+      <thead><tr><th>By the end of March</th><th>Why it matters</th></tr></thead>
       <tbody>
         <tr><td>Name cleared, registered, insured</td><td>Venues and property managers will ask</td></tr>
         <tr><td>30 photographs on the site</td><td>Everything else waits on photographs</td></tr>
@@ -374,41 +383,45 @@
   var MAX = 120, TARGET = 45;
 
   var PHASES = [
-    ['11–24 November', 'Unblock', [
+    ['23 December–4 January', 'Unblock', [
       ['p1a', 'Check the name: look up POPPIE (serial 98162236) on the US trademark site, and search the Oregon business registry for "Poppies"', true],
       ['p1b', 'Answer the twelve calls on this page'],
-      ['p1c', 'Book the free session at the community college\'s Small Business Development Center'],
-      ['p1d', 'Three phone calls: is Float Balloon Bar open; what a 20×40 tent rents for on the coast; what the Salem studio charges to drive over'],
+      ['p1c', 'Book the free session at the community college\'s Small Business Development Center for early January'],
+      ['p1d', 'Three phone calls once offices reopen: is Float Balloon Bar open; what a 20×40 tent rents for on the coast; what the Salem studio charges to drive over'],
       ['p1e', 'Find the tent\'s flame-resistance certificate']
     ]],
-    ['25 November–8 December', 'Make it official', [
+    ['5–18 January', 'Make it official', [
       ['p2a', 'Register: the business, the name, a tax number, a bank account', true],
       ['p2b', 'Liability insurance, with the tent disclosed'],
       ['p2c', 'Home-city business licence'],
       ['p2d', 'Starter kit and a wholesale account, in one palette to begin'],
-      ['p2e', 'Time one build: a 10 foot garland at home, with a stopwatch']
+      ['p2e', 'Time one build: a 10 foot garland at home, with a stopwatch'],
+      ['p2f', 'Turn on the website\'s enquiry form', false, 'dev']
     ]],
-    ['9–29 December', 'Build the proof', [
-      ['p3a', 'Three pieces photographed in daylight: a shop\'s holiday window as a gift, an Arrival in a real rental house, and one ocean sculpture', true],
+    ['19 January–8 February', 'Build the proof', [
+      ['p3a', 'Three pieces photographed in daylight: a shop\'s Valentine\'s window as a gift, an Arrival in a real rental house, and one ocean sculpture', true],
       ['p3b', 'Work through the website\'s shot list to 30 usable photographs'],
       ['p3c', 'Draft the contract and have an Oregon lawyer read it once'],
       ['p3d', 'Set up card payments for deposits'],
       ['p3e', 'Put the photographs, the menu and the prices on the site', false, 'dev']
     ]],
-    ['30 December–19 January', 'Get found', [
+    ['9–15 February', 'A small Valentine\'s', [
+      ['p6a', 'Offer The Arrival and The Question to friends, family and one property manager', true],
+      ['p5b', 'Ask every client for a review, the same way every time']
+    ]],
+    ['16 February–8 March', 'Get found', [
       ['p4a', 'Google Business Profile live, with all 30 photographs', true],
       ['p4b', 'Buy the domain, in your name'],
       ['p4c', 'Claim the free listings: The Knot, WeddingWire, Zola, Nextdoor'],
       ['p4d', 'Tell everyone you know, with one photograph and the link'],
-      ['p4e', 'Pitch three property managers before spring-break bookings start'],
+      ['p4e', 'Pitch three property managers before spring-break bookings fill'],
       ['p4f', 'Publish the four guides, "how it works" and the questions page', false, 'dev']
     ]],
-    ['20 January–14 February', 'First paid work', [
-      ['p5a', 'Sell Valentine\'s: The Arrival and The Question', true],
-      ['p5b', 'Ask every client for a review, the same way every time'],
-      ['p5c', 'Plan the March styled shoot: a photographer, a florist, a venue, a planner'],
+    ['9–31 March', 'First paid season', [
+      ['p5a', 'Sell spring break: The Arrival through the property managers, and Collected garlands', true],
+      ['p5c', 'Hold the styled shoot: a photographer, a florist, a venue, a planner'],
       ['p5d', 'Pitch one public piece for the June kite festival'],
-      ['p5e', 'Walk into ten shops with a mock-up of each one\'s window']
+      ['p5e', 'Walk into ten shops with a mock-up of each one\'s window, for a Standing Order from April']
     ]]
   ];
 
@@ -582,3 +595,6 @@
   }, function () { clearTimeout(wait); setStatus(false); });
 })();
 </script>
+
+</body>
+</html>
