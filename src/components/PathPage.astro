@@ -1,7 +1,7 @@
 ---
 // One doorway path (website ticket 06): its own temperature, hero and copy,
 // with a gallery filtered from the shared photo pool by register.
-import { getEntry, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Frame from './Frame.astro';
 import Gallery from './Gallery.astro';
@@ -9,6 +9,7 @@ import Services from './Services.astro';
 import { frameFor } from '../lib/photos';
 import { PATHS, type PathKey } from '../lib/paths';
 import { ogImage } from '../lib/og';
+import { menuFor } from '../lib/publish';
 
 interface Props {
   path: PathKey;
@@ -22,6 +23,10 @@ const { title, eyebrow, lede, cta, description } = entry.data;
 const { Content } = await render(entry);
 const hero = await frameFor(heroSlot);
 const enquire = `/enquire?event=${path}`;
+const copy = (await getEntry('copy', 'copy'))?.data.path;
+if (!copy) throw new Error('Missing content: src/content/copy.yaml');
+const hasMenu = menuFor(await getCollection('services'), path).length > 0;
+const button = cta ?? copy.cta;
 ---
 
 <Base
@@ -35,7 +40,7 @@ const enquire = `/enquire?event=${path}`;
       {eyebrow && <p class="eyebrow rise">{eyebrow}</p>}
       <h1 class="rise">{title}</h1>
       {lede && <p class="lede rise">{lede}</p>}
-      <a class="button rise" href={enquire}>{cta ?? 'Start an enquiry'}</a>
+      <a class="button rise" href={enquire}>{button}</a>
     </div>
     <div class="opening-frame rise">
       <Frame frame={hero} sizes="(min-width: 1080px) 560px, 100vw" eager />
@@ -44,18 +49,24 @@ const enquire = `/enquire?event=${path}`;
 
   <section class="copy wrap divided">
     <div class="prose"><Content /></div>
-    <Services />
   </section>
 
+  {hasMenu && (
+    <section class="menu wrap divided" aria-labelledby="menu-heading">
+      <h2 id="menu-heading">{copy.menuHeading}</h2>
+      <Services path={path} />
+    </section>
+  )}
+
   <section class="work wrap divided" aria-labelledby="work-heading">
-    <h2 id="work-heading">Recent work</h2>
+    <h2 id="work-heading">{copy.work}</h2>
     <Gallery register={path} />
   </section>
 
   <section class="closing wrap divided">
-    <h2>Tell us what you're planning.</h2>
-    <p>The date, the place, and roughly what you have in mind is plenty to start.</p>
-    <a class="button" href={enquire}>{cta ?? 'Start an enquiry'}</a>
+    <h2>{copy.closingHeading}</h2>
+    <p>{copy.closingText}</p>
+    <a class="button" href={enquire}>{button}</a>
   </section>
 </Base>
 
@@ -69,7 +80,8 @@ const enquire = `/enquire?event=${path}`;
   }
   .lede { font-size: var(--step-1); color: var(--ink-muted); max-width: 32rem; }
 
-  .copy, .work, .closing { padding-block: var(--space-5); }
+  .copy, .menu, .work, .closing { padding-block: var(--space-5); }
+  .menu h2 { margin-bottom: var(--space-3); }
   .prose { max-width: 38rem; }
   .prose :global(ul) { padding-left: 1.1em; margin: 0 0 var(--space-3); }
   .prose :global(li) { margin-bottom: var(--space-1); }

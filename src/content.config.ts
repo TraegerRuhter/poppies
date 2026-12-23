@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import { PATH_KEYS } from './lib/paths';
+import { MENU_KEYS, STATUSES } from './lib/publish';
 
 // Page copy lives in content, not in components (decisions §4), so a CMS later
 // is a change of loader rather than a rewrite.
@@ -69,14 +70,49 @@ const photos = defineCollection({
     }),
 });
 
-// The service menu. Blocked on the offering model, so it holds one placeholder;
-// placeholders render in development only, never on the live site.
+// The service menu (.scratch/plan/menu.md). Every piece starts as a draft,
+// which renders while developing and never on the live site, until she has
+// agreed it; then its status becomes live. One piece can sit on several paths.
 const services = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/services' }),
   schema: z.object({
     title: z.string(),
-    summary: z.string(),
-    status: z.enum(['placeholder', 'live']),
+    tagline: z.string(),
+    // The "from" price, as it reads on the page.
+    price: z.string(),
+    paths: z.array(z.enum(MENU_KEYS)).min(1),
+    order: z.number(),
+    status: z.enum(STATUSES),
+  }),
+});
+
+// Information pages (how it works, questions, policies, the menu): each is a
+// draft until switched on, and renders at /<id>.
+const info = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/info' }),
+  schema: z.object({
+    title: z.string(),
+    eyebrow: z.string().optional(),
+    description: z.string(),
+    // The link's words in the footer.
+    label: z.string(),
+    order: z.number(),
+    status: z.enum(STATUSES),
+    // The questions page: answered in place, and marked up for search.
+    faq: z.array(z.object({ q: z.string(), a: z.string() })).optional(),
+    // The menu page lists every piece that is switched on.
+    menu: z.boolean().default(false),
+  }),
+});
+
+// Guides: the longer explainers customers ask for (research 05), at /guides/<id>.
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    description: z.string(),
+    order: z.number(),
+    status: z.enum(STATUSES),
   }),
 });
 
@@ -92,4 +128,18 @@ const serviceArea = defineCollection({
   }),
 });
 
-export const collections = { pages, slots, photos, services, serviceArea };
+// Words that every page shares (navigation, footer, the path pages' closing),
+// kept out of components (decisions §4).
+const copy = defineCollection({
+  loader: file('src/content/copy.yaml', {
+    parser: (text) => [{ id: 'copy', ...(parse(text) as object) }],
+  }),
+  schema: z.object({
+    nav: z.object({ celebrations: z.string(), weddings: z.string(), menu: z.string(), about: z.string(), enquire: z.string() }),
+    footer: z.object({ area: z.string(), guides: z.string() }),
+    path: z.object({ menuHeading: z.string(), work: z.string(), closingHeading: z.string(), closingText: z.string(), cta: z.string() }),
+    guides: z.object({ title: z.string(), description: z.string(), more: z.string() }),
+  }),
+});
+
+export const collections = { pages, slots, photos, services, info, guides, serviceArea, copy };

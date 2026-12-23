@@ -1,0 +1,37 @@
+---
+// Information pages from src/content/info: how it works, questions, policies
+// and the menu. Drafts are built while developing only.
+import { getCollection, render } from 'astro:content';
+import Reading from '../components/Reading.astro';
+import Services from '../components/Services.astro';
+import { shown } from '../lib/publish';
+
+export async function getStaticPaths() {
+  return (await getCollection('info'))
+    .filter((page) => shown(page.data.status))
+    .map((page) => ({ params: { info: page.id }, props: { page } }));
+}
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const { title, eyebrow, description, faq, menu, status } = page.data;
+const structuredData = faq && {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+
+<Reading {title} {eyebrow} {description} draft={status === 'draft'} structuredData={structuredData || undefined}>
+  <Content />
+  {faq && (
+    <dl>
+      {faq.map(({ q, a }) => (<><dt>{q}</dt><dd>{a}</dd></>))}
+    </dl>
+  )}
+  {menu && <div class="menu-list" slot="after"><Services /></div>}
+</Reading>
+
+<style>
+  .menu-list { margin-bottom: var(--space-5); }
+</style>

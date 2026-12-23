@@ -1,0 +1,21 @@
+# Words every page shares. The business name lives in src/site.config.ts.
+nav:
+  celebrations: Celebrations
+  weddings: Weddings
+  menu: Menu
+  about: About
+  enquire: Enquire
+footer:
+  # Followed by the service-area towns.
+  area: Balloon installations on the Oregon coast
+  guides: Guides
+path:
+  menuHeading: Pieces and prices
+  work: Recent work
+  closingHeading: Tell us what you're planning.
+  closingText: The date, the place, and roughly what you have in mind is plenty to start.
+  cta: Start an enquiry
+guides:
+  title: Guides
+  description: Straight answers about balloons on the coast, what drives the price, how long it lasts, and safety.
+  more: More guides
