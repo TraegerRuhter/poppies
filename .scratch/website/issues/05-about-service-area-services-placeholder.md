@@ -64,3 +64,23 @@ Also checked: `/about` has no overflow at 1280px or 390px.
   with none live builds none of them.
 - **Shared words** (nav, footer, the path pages' closing, the button) moved
   from components into `src/content/copy.yaml` (decisions §4).
+
+**2026-12-24 — review fixes.**
+
+- **A live page can't link to a draft.** Drafts go live one at a time, and
+  `/menu` links to `/policies`, which waits on the lawyer. Every build now
+  checks the whole set and fails, naming the file and the link, if a live
+  page or piece links to a draft (`src/lib/content.ts`, tested in
+  `publish.test.ts`). Checked: switching on `/menu` alone fails the build
+  with "src/content/info/menu.md links to /policies, which is still a
+  draft".
+- **Each guide has its own title** in the browser tab and search results.
+  Before, every guide was titled "Guides".
+- **The house rules show wherever the menu does**: on `/menu` and under each
+  path page's pieces.
+- **Shared words come from one helper** (`getCopy()`), which fails the build
+  if `copy.yaml` is missing. Menu group headings, the house rules and the
+  draft note moved there too. The nav takes the path pages' names from
+  `src/lib/paths.ts`, and the menu link from the menu page's label.
+- **The placeholder criterion above is superseded**: the nine draft pieces
+  replaced the single placeholder entry, and do the same job.

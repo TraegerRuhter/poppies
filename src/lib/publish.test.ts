@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { shown, menuFor, MENU_GROUPS } from './publish';
+import { shown, menuFor, MENU_KEYS, linksToUnpublished, type MenuKey } from './publish';
 
-const entry = (id: string, status: 'draft' | 'live', paths: string[], order = 0) => ({
+const entry = (id: string, status: 'draft' | 'live', paths: MenuKey[], order = 0) => ({
   id,
   data: { status, paths, order },
 });
@@ -40,9 +40,30 @@ describe('menuFor', () => {
     expect(menuFor(all, undefined, true).map((e) => e.id)).toEqual(['tideline', 'arrival', 'pavilion', 'standing']);
   });
 
-  it('names a heading for every group a piece can belong to', () => {
-    for (const key of ['celebration', 'wedding', 'art', 'business']) {
-      expect(MENU_GROUPS.find((g) => g.key === key)?.label).toBeTruthy();
-    }
+  it('groups the menu by both paths, then art and coast businesses', () => {
+    expect(MENU_KEYS).toEqual(['celebration', 'wedding', 'art', 'business']);
+  });
+});
+
+describe('linksToUnpublished', () => {
+  const pages = [
+    { href: '/menu', status: 'live' as const },
+    { href: '/policies', status: 'draft' as const },
+    { href: '/guides/pricing', status: 'draft' as const },
+  ];
+
+  it('names a link from a live page to a page that is still a draft', () => {
+    const body = 'See [the menu](/menu) and [our policies](/policies).';
+    expect(linksToUnpublished(body, pages, false)).toEqual(['/policies']);
+  });
+
+  it('allows links to live pages, to pages it does not manage, and anchors', () => {
+    const body = '[menu](/menu#tideline) · [about](/about) · [enquire](/enquire?event=wedding)';
+    expect(linksToUnpublished(body, pages, false)).toEqual([]);
+  });
+
+  it('ignores drafts while developing, where every page is built', () => {
+    expect(linksToUnpublished('[x](/guides/pricing/)', pages, true)).toEqual([]);
+    expect(linksToUnpublished('[x](/guides/pricing/)', pages, false)).toEqual(['/guides/pricing']);
   });
 });

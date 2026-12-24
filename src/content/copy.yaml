@@ -1,8 +1,6 @@
 # Words every page shares. The business name lives in src/site.config.ts.
+# The path pages' names come from src/lib/paths.ts; the menu page's from its own label.
 nav:
-  celebrations: Celebrations
-  weddings: Weddings
-  menu: Menu
   about: About
   enquire: Enquire
 footer:
@@ -15,6 +13,16 @@ path:
   closingHeading: Tell us what you're planning.
   closingText: The date, the place, and roughly what you have in mind is plenty to start.
   cta: Start an enquiry
+# The menu's group headings, one per group in src/lib/publish.ts.
+menuGroups:
+  celebration: For celebrations
+  wedding: For weddings
+  art: For art
+  business: For coast businesses
+# Said wherever the menu appears (.scratch/plan/menu.md).
+houseRules: Built with air, not helium. Nothing is ever released. Everything is collected. Contains natural latex.
+# Shown on draft pages while developing, never on the live site.
+draftNote: "Draft: shown while developing only. Set status: live to publish."
 guides:
   title: Guides
   description: Straight answers about balloons on the coast, what drives the price, how long it lasts, and safety.

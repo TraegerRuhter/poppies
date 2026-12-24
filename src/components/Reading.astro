@@ -1,30 +1,32 @@
 ---
 // A reading page: eyebrow, title, prose, and the enquiry button. Shared by the
 // information pages and the guides.
-import { getEntry } from 'astro:content';
+import { getCopy } from '../lib/content';
 import Base from '../layouts/Base.astro';
 
 interface Props {
   title: string;
   eyebrow?: string;
+  /** The browser tab and search title; defaults to the eyebrow, then the title. */
+  headTitle?: string;
   description: string;
   draft: boolean;
   /** Structured data for search (the questions page's FAQ), already built. */
   structuredData?: object;
 }
 
-const { title, eyebrow, description, draft, structuredData } = Astro.props;
-const cta = (await getEntry('copy', 'copy'))?.data.path.cta;
+const { title, eyebrow, headTitle, description, draft, structuredData } = Astro.props;
+const copy = await getCopy();
 ---
 
-<Base title={eyebrow ?? title} description={description}>
+<Base title={headTitle ?? eyebrow ?? title} description={description}>
   <article class="reading wrap">
-    {draft && <p class="draft-note">Draft: shown while developing only. Set <code>status: live</code> to publish.</p>}
+    {draft && <p class="draft-note">{copy.draftNote}</p>}
     {eyebrow && <p class="eyebrow rise">{eyebrow}</p>}
     <h1 class="rise">{title}</h1>
     <div class="prose rise"><slot /></div>
     <slot name="after" />
-    <a class="button" href="/enquire">{cta}</a>
+    <a class="button" href="/enquire">{copy.path.cta}</a>
   </article>
   {structuredData && (
     <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />
@@ -45,5 +47,4 @@ const cta = (await getEntry('copy', 'copy'))?.data.path.cta;
   .prose :global(dt) { font-weight: 600; margin-top: var(--space-3); }
   .prose :global(dd) { margin: var(--space-1) 0 0; }
   .draft-note { display: inline-block; padding: 2px 8px; border: 1px dashed var(--support); font-size: 0.75rem; color: var(--ink-muted); }
-  .wide { max-width: none; }
 </style>

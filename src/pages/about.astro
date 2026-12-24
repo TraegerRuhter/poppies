@@ -1,5 +1,6 @@
 ---
 import { getEntry, render } from 'astro:content';
+import { getCopy } from '../lib/content';
 import Base from '../layouts/Base.astro';
 import Frame from '../components/Frame.astro';
 import { frameFor } from '../lib/photos';
@@ -11,7 +12,7 @@ const { Content } = await render(page);
 // For a business that comes into your home or venue, "who is this person" is a
 // live question (decisions §7), so the portrait is a shot-list slot.
 const portrait = await frameFor('about-portrait');
-const cta = (await getEntry('copy', 'copy'))?.data.path.cta;
+const cta = (await getCopy()).path.cta;
 ---
 
 <Base

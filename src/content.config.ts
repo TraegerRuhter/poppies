@@ -3,7 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import { PATH_KEYS } from './lib/paths';
-import { MENU_KEYS, STATUSES } from './lib/publish';
+import { MENU_KEYS, STATUSES, type MenuKey } from './lib/publish';
 
 // Page copy lives in content, not in components (decisions §4), so a CMS later
 // is a change of loader rather than a rewrite.
@@ -135,10 +135,13 @@ const copy = defineCollection({
     parser: (text) => [{ id: 'copy', ...(parse(text) as object) }],
   }),
   schema: z.object({
-    nav: z.object({ celebrations: z.string(), weddings: z.string(), menu: z.string(), about: z.string(), enquire: z.string() }),
+    nav: z.object({ about: z.string(), enquire: z.string() }),
     footer: z.object({ area: z.string(), guides: z.string() }),
     path: z.object({ menuHeading: z.string(), work: z.string(), closingHeading: z.string(), closingText: z.string(), cta: z.string() }),
     guides: z.object({ title: z.string(), description: z.string(), more: z.string() }),
+    menuGroups: z.object(Object.fromEntries(MENU_KEYS.map((k) => [k, z.string()])) as Record<MenuKey, z.ZodString>),
+    houseRules: z.string(),
+    draftNote: z.string(),
   }),
 });
 
