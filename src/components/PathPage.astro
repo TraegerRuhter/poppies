@@ -10,6 +10,7 @@ import { frameFor } from '../lib/photos';
 import { PATHS, type PathKey } from '../lib/paths';
 import { ogImage } from '../lib/og';
 import { menuFor } from '../lib/publish';
+import { getCopy } from '../lib/content';
 
 interface Props {
   path: PathKey;
@@ -23,9 +24,8 @@ const { title, eyebrow, lede, cta, description } = entry.data;
 const { Content } = await render(entry);
 const hero = await frameFor(heroSlot);
 const enquire = `/enquire?event=${path}`;
-const copy = (await getEntry('copy', 'copy'))?.data.path;
-if (!copy) throw new Error('Missing content: src/content/copy.yaml');
-const hasMenu = menuFor(await getCollection('services'), path).length > 0;
+const copy = (await getCopy()).path;
+const pieces = menuFor(await getCollection('services'), path);
 const button = cta ?? copy.cta;
 ---
 
@@ -51,10 +51,10 @@ const button = cta ?? copy.cta;
     <div class="prose"><Content /></div>
   </section>
 
-  {hasMenu && (
+  {pieces.length > 0 && (
     <section class="menu wrap divided" aria-labelledby="menu-heading">
       <h2 id="menu-heading">{copy.menuHeading}</h2>
-      <Services path={path} />
+      <Services {pieces} />
     </section>
   )}
 

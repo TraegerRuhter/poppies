@@ -22,7 +22,7 @@ const arg = (k) => { const i = process.argv.indexOf('--' + k); return i > 0 ? pr
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const blank = (v, label) => (v ? esc(v) : `<span class="blank">[${label}]</span>`);
 
-const NAME = arg('name') || 'Poppies';
+const NAME = arg('name');
 const PHONE = blank(arg('phone'), 'phone');
 const EMAIL = blank(arg('email'), 'email');
 const WEB = blank(arg('web'), 'website');
@@ -83,7 +83,8 @@ function garland(w, h, seed = 7, colours = ['#d2452f', '#f0d9c6', '#2a2622', '#e
 }
 
 const HOUSE = '<div class="house"><span>Built with air</span><span>Nothing released</span><span>Everything collected</span><span>Contains natural latex</span></div>';
-const name = esc(NAME);
+// The name is the one value with no default: it isn't settled yet.
+const name = blank(NAME, 'name');
 
 const PIECES = [
   {

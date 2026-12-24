@@ -2,6 +2,8 @@
 import '../styles/global.css';
 import { getCollection, getEntry } from 'astro:content';
 import { shown } from '../lib/publish';
+import { getCopy } from '../lib/content';
+import { PATHS, PATH_KEYS } from '../lib/paths';
 import { site } from '../site.config';
 import { DEFAULT_OG } from '../lib/og';
 import type { Temperature } from '../lib/paths';
@@ -32,8 +34,7 @@ const pageTitle = title ? `${title} · ${site.name}` : `${site.name} — ${site.
 const area = await getEntry('serviceArea', 'service-area');
 if (!area) throw new Error('Missing content: src/content/service-area.yaml');
 const towns = area.data.towns;
-const copy = (await getEntry('copy', 'copy'))?.data;
-if (!copy) throw new Error('Missing content: src/content/copy.yaml');
+const copy = await getCopy();
 // Information pages and guides appear in the footer once switched on.
 const infoPages = (await getCollection('info')).filter((p) => shown(p.data.status)).sort((a, b) => a.data.order - b.data.order);
 const menuPage = infoPages.find((p) => p.data.menu);
@@ -85,9 +86,8 @@ const structuredData = localBusiness && {
       <div class="wrap">
         <a class="wordmark" href="/"><span class="mark" aria-hidden="true"></span>{site.name}</a>
         <nav aria-label="Main">
-          <a href="/celebrations">{copy.nav.celebrations}</a>
-          <a href="/weddings">{copy.nav.weddings}</a>
-          {menuPage && <a href={`/${menuPage.id}`}>{copy.nav.menu}</a>}
+          {PATH_KEYS.map((key) => <a href={PATHS[key].href}>{PATHS[key].label}</a>)}
+          {menuPage && <a href={`/${menuPage.id}`}>{menuPage.data.label}</a>}
           <a href="/about">{copy.nav.about}</a>
           <a href="/enquire">{copy.nav.enquire}</a>
         </nav>

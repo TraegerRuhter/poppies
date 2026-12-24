@@ -5,8 +5,11 @@ import { getCollection, render } from 'astro:content';
 import Reading from '../components/Reading.astro';
 import Services from '../components/Services.astro';
 import { shown } from '../lib/publish';
+import { assertNoLinksToDrafts } from '../lib/content';
 
 export async function getStaticPaths() {
+  // Every build checks the whole set once: a live page may not link to a draft.
+  await assertNoLinksToDrafts();
   return (await getCollection('info'))
     .filter((page) => shown(page.data.status))
     .map((page) => ({ params: { info: page.id }, props: { page } }));

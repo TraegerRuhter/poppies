@@ -8,6 +8,6 @@ status: draft
 menu: true
 ---
 
-Every piece is designed for your space and built with air, not helium. Nothing is ever released, and everything is collected afterwards. Our balloons contain natural latex.
+Every piece is designed for your space and installed before your guests arrive.
 
 Prices include installation anywhere from Lincoln City to Yachats. Further afield, there's a flat travel fee by zone; see [our policies](/policies).
