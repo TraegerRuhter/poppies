@@ -262,7 +262,7 @@ legend{font-weight:600;padding:0 6px}
 {
 // ---------- defaults, from .scratch/plan/menu.md and numbers.py ----------
 const DEF = {
-  biz: 'Poppies', wage: 45, mile: 0.76, card: 0.03, rushPct: 15, rushMin: 50, rushDays: 7, helium: 3, deposit: 50,
+  biz: 'Your business name', wage: 45, mile: 0.76, card: 0.03, rushPct: 15, rushMin: 50, rushDays: 7, helium: 3, deposit: 50,
   ftStd: 28, ftLush: 35, ftFlor: 42, matStd: 2.2, matLush: 3.0, matFlor: 4.5, minPerFt: 16.5,
   arch: 550, arrival: 395, question: 750, photog: 450, photogCost: 350, collected: 136,
   pavilion: 3000, standing: 240, ribbon: 350, hourly: 65
@@ -290,7 +290,7 @@ const PIECES = [
   { id: 'tideline', name: 'The Tideline', blurb: 'Organic garland, priced by the foot.', shows: ['feet', 'finish', 'teardown'], min: true, tear: 'opt', travel: true },
   { id: 'headland', name: 'The Headland', blurb: 'A freestanding 8 to 10 ft arch.', shows: ['teardown'], min: true, tear: 'opt', travel: true, mat: 60, hours: 5 },
   { id: 'arrival', name: 'The Arrival', blurb: 'Rental-house surprise. Collection included.', shows: [], min: false, tear: 'inc', travel: true, mat: 40, hours: 3 },
-  { id: 'question', name: 'The Question', blurb: 'A proposal setup. In an hour before, gone an hour after.', shows: ['price', 'photog'], min: true, tear: 'inc', travel: true, mat: 90, hours: 5 },
+  { id: 'question', name: 'The Question', blurb: 'A proposal setup. In an hour before, gone an hour after.', shows: ['price', 'photog'], min: true, tear: 'inc', travel: true, mat: 90, hours: 5, trips: 2 },
   { id: 'collected', name: 'Collected', blurb: 'An 8 ft garland to pick up and hang. No minimum, no install.', shows: [], min: false, tear: 'no', travel: false, mat: 17.6, hours: 2.45, trips: 0 },
   { id: 'cloud', name: 'The Cloud', blurb: 'A ceiling installation. Enter your price and estimates.', shows: ['price', 'mat', 'hours', 'teardown'], min: true, tear: 'opt', travel: true },
   { id: 'pavilion', name: 'The Pavilion', blurb: 'The tent, dressed. Permit and teardown included. 30 days ahead.', shows: ['price'], min: true, tear: 'inc', travel: true, mat: 450, hours: 22, trips: 3 },
@@ -361,8 +361,7 @@ function quote() {
   if (p.travel && z.fee > 0) lines.push([`Travel, ${z.name}`, z.fee]);
   const tear = p.tear === 'opt' && $('q-teardown').checked;
   if (tear) { lines.push(['Teardown visit', z.tear]); trips += 1; hands += 0.75; }
-  if (p.tear === 'inc' && p.id !== 'pavilion' && p.id !== 'arrival') hands += 0.5;
-  if (p.tear === 'inc' && p.id === 'arrival') trips = 2;
+  if (p.id === 'arrival') trips = 2;
   const he = Math.max(0, Math.round(num($('q-helium').value)));
   if (he) lines.push([`Helium, ${he} balloons at ${money(S.helium)}`, he * S.helium]);
 
@@ -371,7 +370,7 @@ function quote() {
 
   const ev = parseDay($('q-date').value);
   const days = ev ? Math.round((ev - today()) / 864e5) : null;
-  const rushDays = p.id === 'arrival' ? 3 : S.rushDays;
+  const rushDays = S.rushDays;
   if (days != null && days >= 0 && days < rushDays && !['collected', 'standing', 'pavilion'].includes(p.id)) {
     const r = Math.max(S.rushMin, sub * S.rushPct / 100); lines.push([`Rush, inside ${rushDays} days`, r]); sub += r;
   }
@@ -420,6 +419,7 @@ function render() {
       (q.p.id === 'tideline' && q.feet < 15 ? 'a short garland might be better as Collected, or ' : '') + 'raise the price, add the travel or teardown fee, or offer Collected instead.';
   } else if (!ok1) v = q.mileage > q.mat ? 'It pays by the hour, but the drive is most of the cost. Check the travel fee for this zone.' : 'It pays by the hour, but materials are heavy. Check the stock estimate.';
   if (q.p.id === 'pavilion' && q.days != null && q.days < 30) v = 'Too soon for The Pavilion: it needs 30 days, because the fire permit needs 15. ' + v;
+  if (q.p.id === 'arrival' && q.days != null && q.days < 3) v = 'Too soon for The Arrival: it needs three days at the least, with the rush fee. ' + v;
   $('o-verdict').textContent = v;
   $('o-msg').textContent = message(q);
   try { localStorage.setItem(LS + '-q', JSON.stringify(formState())); } catch (e) {}
@@ -436,7 +436,7 @@ function message(q) {
   out.push(`Total: ${money(q.total)}`, '');
   if (q.p.id === 'standing') out.push('The first month is paid in advance, then monthly. Skip a month with a week\'s notice.');
   else if (q.p.id === 'collected') out.push('Paid when you order. Pick it up Friday or Saturday; hooks included.');
-  else out.push(`Half (${money(q.total * S.deposit / 100)}) holds the date, with a short agreement to sign. The rest is due a week before. If your plans change, the deposit moves to a new date once, with 30 days' notice.`);
+  else out.push(`${S.deposit === 50 ? 'Half' : S.deposit + '%'} (${money(q.total * S.deposit / 100)}) holds the date, with a short agreement to sign. The rest is due a week before. If your plans change, the deposit moves to a new date once, with 30 days' notice.`);
   if (q.p.travel && q.p.id !== 'collected') out.push('', 'Outdoors, I build for wind. If it\'s too strong on the day, we move it under cover; we\'ll agree the fallback when you book.');
   out.push('', 'Everything is built with air, never released, and collected afterwards. It contains natural latex, so do tell me about any allergies.', '', 'If that works, reply and I\'ll send the agreement. Happy to adjust anything.', '', S.biz);
   return out.join('\n');

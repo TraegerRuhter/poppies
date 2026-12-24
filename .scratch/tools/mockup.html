@@ -306,9 +306,11 @@ const stage = $('stage');
 stage.addEventListener('drop', e => loadFile(e.dataTransfer.files[0]));
 
 // ---------- panel ----------
+// Colours come back from storage; only a plain hex colour is ever drawn into the page.
+const hex = c => /^#[0-9a-f]{6}$/i.test(c) ? c : '#cccccc';
 function renderPalettes() {
-  $('palettes').innerHTML = PALETTES.map((p, i) => `<button type="button" class="sw" data-p="${i}" aria-pressed="${p.c.join() === palette.join()}"><span class="dots">${p.c.map(c => `<i style="background:${c}"></i>`).join('')}</span><small>${p.name}</small></button>`).join('');
-  $('custom').innerHTML = palette.map((c, i) => `<input type="color" value="${c}" data-c="${i}" aria-label="Colour ${i + 1}">`).join('');
+  $('palettes').innerHTML = PALETTES.map((p, i) => `<button type="button" class="sw" data-p="${i}" aria-pressed="${p.c.join() === palette.join()}"><span class="dots">${p.c.map(c => `<i style="background:${hex(c)}"></i>`).join('')}</span><small>${p.name}</small></button>`).join('');
+  $('custom').innerHTML = palette.map((c, i) => `<input type="color" value="${hex(c)}" data-c="${i}" aria-label="Colour ${i + 1}">`).join('');
 }
 function applyPalette() { if (sel) { snapshot(); sel.colors = palette.slice(); } renderPalettes(); draw(); save(); }
 $('palettes').addEventListener('click', e => { const b = e.target.closest('[data-p]'); if (b) { palette = PALETTES[+b.dataset.p].c.slice(); applyPalette(); } });
@@ -317,7 +319,7 @@ $('custom').addEventListener('change', () => { renderPalettes(); save(); });
 $('chrome').addEventListener('change', e => { chrome = e.target.checked; if (sel) { snapshot(); sel.chrome = chrome; } draw(); });
 function syncPanel() {
   const on = !!sel; ['size', 'full', 'reshuffle', 'dup', 'del'].forEach(i => $(i).disabled = !on);
-  $('sel-title').textContent = on ? 'Selected: ' + { garland: 'garland', arch: 'arch', cloud: 'cloud', cluster: 'cluster' }[sel.kind] : 'Selected piece';
+  $('sel-title').textContent = on ? 'Selected: ' + sel.kind : 'Selected piece';
   if (on) { $('size').value = sel.size; $('full').value = sel.full; palette = sel.colors.slice(); chrome = sel.chrome; $('chrome').checked = chrome; renderPalettes(); }
   $('size-o').textContent = on ? Math.round(sel.size * 100) + '%' : ''; $('full-o').textContent = on ? Math.round(sel.full * 100) + '%' : '';
   $('undo').disabled = !history.length;
@@ -352,7 +354,7 @@ function save() { const st = { pieces, palette, chrome }; try { localStorage.set
 function start(d) {
   let st = d && d.pieces ? d : null;
   if (!st) { try { st = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {} }
-  if (st && Array.isArray(st.pieces)) { pieces = st.pieces; palette = st.palette || palette; chrome = !!st.chrome; }
+  if (st && Array.isArray(st.pieces)) { pieces = st.pieces; palette = (st.palette || palette).map(hex); pieces.forEach(p => p.colors = (p.colors || palette).map(hex)); chrome = !!st.chrome; }
   else {
     // open mid-use: a garland across the top of the sample window, and a cluster by the door
     const g = make('garland'); g.pts = [[0.07, 0.24], [0.37, 0.4], [0.67, 0.24]];
