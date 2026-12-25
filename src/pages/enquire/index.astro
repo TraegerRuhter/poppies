@@ -1,149 +1,327 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { EVENT_TYPES, FIELDS, HONEYPOT, MAX_FIELD_LENGTH } from '../../lib/enquiry';
+import { getEnquiryCopy } from '../../lib/content';
+import {
+  EVENT_TYPES,
+  FIELDS,
+  HONEYPOT,
+  MAX_FIELD_LENGTH,
+  fieldProblem,
+  todayOnTheCoast,
+  type FieldKey,
+} from '../../lib/enquiry';
 
 // On demand, so the paths can link in with ?event=, and so /api/enquiry can
 // render it again for a bounced submission (via a rewrite, never a redirect,
-// so nothing the visitor typed goes into a URL). No client-side JavaScript.
+// so nothing the visitor typed goes into a URL). Works without JavaScript; the
+// small script below only checks answers before sending and shows progress.
 export const prerender = false;
 
-// Where enquiries come from, so effort goes to the channels that book work.
-const SOURCES = [
-  'Google',
-  'Instagram',
-  'Facebook',
-  'Nextdoor',
-  'A venue',
-  'A planner or photographer',
-  'A friend',
-  'Saw one of our installations',
-  'Somewhere else',
-];
-const LABELS: Record<string, string> = Object.fromEntries(
-  FIELDS.flatMap((f) => (f.missing ? [[f.key, f.missing]] : [])),
-);
+const copy = await getEnquiryCopy();
+const today = todayOnTheCoast(new Date());
 
 const params = Astro.url.searchParams;
 // What a bounced submission carried back, keyed by field; empty on a fresh visit.
 const bounce = Astro.locals.enquiryBounce;
 if (bounce) Astro.response.status = 400;
-const typed: Record<string, string> = bounce?.enquiry ?? {};
+const typed: Partial<Record<FieldKey, string>> = bounce?.enquiry ?? {};
 const event = typed.eventType || params.get('event');
 const preselected = EVENT_TYPES.some((t) => t.value === event) ? event : null;
-const missing = (bounce?.missing ?? []).filter((key) => key in LABELS);
+
+// The form, top to bottom. Input types, keyboards and autofill per field;
+// the town is the event's, not the visitor's address, so no autofill there.
+type Control =
+  | { key: FieldKey; kind: 'input'; attrs: Record<string, string | number> }
+  | { key: FieldKey; kind: 'select'; options: { value: string; label: string }[]; selected: string | null };
+const controls: Control[] = [
+  { key: 'name', kind: 'input', attrs: { autocomplete: 'name', autocapitalize: 'words', enterkeyhint: 'next' } },
+  {
+    key: 'email',
+    kind: 'input',
+    attrs: { type: 'email', inputmode: 'email', autocomplete: 'email', autocapitalize: 'off', spellcheck: 'false', enterkeyhint: 'next' },
+  },
+  { key: 'eventType', kind: 'select', options: EVENT_TYPES, selected: preselected },
+  { key: 'date', kind: 'input', attrs: { type: 'date', min: today } },
+  { key: 'town', kind: 'input', attrs: { autocomplete: 'off', autocapitalize: 'words', enterkeyhint: 'next' } },
+  { key: 'scale', kind: 'input', attrs: { autocomplete: 'off', enterkeyhint: 'next' } },
+  { key: 'colours', kind: 'input', attrs: { autocomplete: 'off', enterkeyhint: 'next' } },
+  { key: 'budget', kind: 'input', attrs: { autocomplete: 'off', enterkeyhint: 'next' } },
+  { key: 'latex', kind: 'input', attrs: { autocomplete: 'off', enterkeyhint: 'next' } },
+  {
+    key: 'source',
+    kind: 'select',
+    options: (copy.fields.source.options ?? []).map((s) => ({ value: s, label: s })),
+    selected: typed.source ?? null,
+  },
+];
+const required = new Set<FieldKey>(FIELDS.filter((f) => f.required).map((f) => f.key));
+
+// On a bounce, each field's problem and what to say about it, in form order.
+const problems = bounce
+  ? controls.flatMap(({ key }) => {
+      const problem = fieldProblem(key, typed[key] ?? '', today);
+      return problem ? [{ key, message: copy.fields[key][problem] ?? copy.fields[key].blank ?? '' }] : [];
+    })
+  : [];
+const problemOf = new Map(problems.map((p) => [p.key, p.message]));
+const id = (key: FieldKey) => `f-${key}`;
 ---
 
 <Base
-  title="Enquire"
-  description="Tell us about your celebration or wedding on the Oregon coast — the date, the place and roughly what you have in mind."
+  title={problems.length > 0 ? `${copy.errors.title}: ${copy.page.title}` : copy.page.title}
+  description={copy.page.description}
 >
   <section class="wrap enquire">
-    <p class="eyebrow">Enquire</p>
-    <h1>Tell us about your day.</h1>
-    <p class="intro">A few details help us come back with something useful. We reply to every enquiry.</p>
+    <p class="eyebrow">{copy.page.eyebrow}</p>
+    <h1>{copy.page.heading}</h1>
+    <p class="intro">{copy.page.intro}</p>
 
-    {missing.length > 0 && (
-      <p class="notice" role="alert">
-        We still need {missing.map((key) => LABELS[key]).join(', ')}.
-      </p>
-    )}
+    <!-- Filled in by the server on a bounce, or by the script before sending.
+         Focused on arrival so a screen reader starts here. -->
+    <div
+      class="summary"
+      id="error-summary"
+      tabindex="-1"
+      role="alert"
+      aria-labelledby="error-summary-title"
+      hidden={problems.length === 0}
+      autofocus={problems.length > 0}
+    >
+      <h2 id="error-summary-title">{copy.errors.heading}</h2>
+      <ul>
+        {problems.map((p) => <li><a href={`#${id(p.key)}`}>{p.message}</a></li>)}
+      </ul>
+    </div>
 
-    <form method="post" action="/api/enquiry">
-      <label>
-        Your name
-        <input name="name" value={typed.name} maxlength={MAX_FIELD_LENGTH} autocomplete="name" required />
-      </label>
-      <label>
-        Email
-        <input name="email" value={typed.email} maxlength={MAX_FIELD_LENGTH} type="email" autocomplete="email" required />
-      </label>
-      <label>
-        What are you planning?
-        <select name="eventType" required>
-          {!preselected && <option value="">Choose one</option>}
-          {EVENT_TYPES.map((t) => (
-            <option value={t.value} selected={t.value === preselected}>{t.label}</option>
-          ))}
-        </select>
-      </label>
-      <div class="pair">
-        <label>
-          Date
-          <input name="date" value={typed.date} type="date" required />
-          <small>So we can check we're free.</small>
-        </label>
-        <label>
-          Town or venue
-          <input name="town" value={typed.town} maxlength={MAX_FIELD_LENGTH} required />
-          <small>Travel along the coast changes the quote.</small>
-        </label>
-      </div>
-      <label>
-        <span>Roughly how big? <span class="optional">optional</span></span>
-        <input name="scale" value={typed.scale} maxlength={MAX_FIELD_LENGTH} placeholder="A garland for the cake table, an arch for the ceremony…" />
-      </label>
-      <label>
-        <span>Colours <span class="optional">optional</span></span>
-        <input name="colours" value={typed.colours} maxlength={MAX_FIELD_LENGTH} placeholder="Sage and cream, or “not sure yet”" />
-        <small>We'll suggest palettes if you're not sure.</small>
-      </label>
-      <label>
-        <span>Budget, if you have one in mind <span class="optional">optional</span></span>
-        <input name="budget" value={typed.budget} maxlength={MAX_FIELD_LENGTH} placeholder="A rough figure or range is plenty" />
-        <small>It helps us suggest something that fits, rather than start too big.</small>
-      </label>
-      <label>
-        <span>Anyone with a latex allergy? <span class="optional">optional</span></span>
-        <input name="latex" value={typed.latex} maxlength={MAX_FIELD_LENGTH} placeholder="Leave blank if not" />
-        <small>Most balloons are natural latex. Tell us and we'll plan around it.</small>
-      </label>
-      <label>
-        <span>How did you hear about us? <span class="optional">optional</span></span>
-        <select name="source">
-          <option value="">Choose one</option>
-          {SOURCES.map((s) => <option selected={s === typed.source}>{s}</option>)}
-        </select>
-      </label>
+    <form method="post" action="/api/enquiry" data-sending={copy.sending}>
+      {controls.map((c) => {
+        const text = copy.fields[c.key];
+        const message = problemOf.get(c.key);
+        const describedBy = [text.hint && `${id(c.key)}-hint`, message && `${id(c.key)}-error`].filter(Boolean).join(' ');
+        const shared = {
+          id: id(c.key),
+          name: c.key,
+          required: required.has(c.key),
+          'aria-invalid': message ? ('true' as const) : undefined,
+          'aria-describedby': describedBy || undefined,
+        };
+        return (
+          <div
+            class:list={['field', { 'has-error': message }]}
+            data-field={c.key}
+            data-required={required.has(c.key) ? '' : undefined}
+            data-blank={text.blank}
+            data-invalid={text.invalid}
+            data-past={text.past}
+          >
+            <label for={id(c.key)}>
+              {text.label}
+              {!required.has(c.key) && <span class="optional"> {copy.optional}</span>}
+            </label>
+            {text.hint && <p class="hint" id={`${id(c.key)}-hint`}>{text.hint}</p>}
+            <p class="error" id={`${id(c.key)}-error`} hidden={!message}>
+              <span class="visually-hidden">{copy.errors.prefix} </span><span class="error-text">{message}</span>
+            </p>
+            {c.kind === 'input' ? (
+              <input {...shared} {...c.attrs} value={typed[c.key]} maxlength={c.key === 'date' ? undefined : MAX_FIELD_LENGTH} />
+            ) : (
+              <select {...shared}>
+                {(!c.selected || !required.has(c.key)) && <option value="">{text.choose}</option>}
+                {c.options.map((o) => (
+                  <option value={o.value} selected={o.value === c.selected}>{o.label}</option>
+                ))}
+              </select>
+            )}
+          </div>
+        );
+      })}
 
       <!-- Honeypot: hidden from people and assistive tech; bots fill it. -->
       <div class="hp" aria-hidden="true">
         <label>Leave this empty <input name={HONEYPOT} tabindex="-1" autocomplete="off" /></label>
       </div>
 
-      <button class="button" type="submit">Send enquiry</button>
+      <div class="send">
+        <button class="button" type="submit">{copy.submit}</button>
+        <p class="promise">{copy.promise}</p>
+      </div>
     </form>
   </section>
 </Base>
 
+<script>
+  import { fieldProblem, todayOnTheCoast, type FieldKey, type Problem } from '../../lib/enquiry';
+
+  // Checks answers by the server's own rules before sending, so most mistakes
+  // are caught without a round trip. Without this script the browser's own
+  // checks and the server still catch everything.
+  const form = document.querySelector<HTMLFormElement>('form[data-sending]');
+  const summary = document.getElementById('error-summary');
+  if (form && summary) {
+    const summaryList = summary.querySelector('ul')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const buttonText = button.textContent ?? '';
+    const fields = [...form.querySelectorAll<HTMLElement>('[data-field]')];
+    form.noValidate = true;
+
+    const control = (field: HTMLElement) => field.querySelector<HTMLInputElement | HTMLSelectElement>('input, select')!;
+    const messageFor = (field: HTMLElement, problem: Problem) =>
+      field.dataset[problem] ?? field.dataset.blank ?? '';
+
+    function show(field: HTMLElement, message: string | null) {
+      const input = control(field);
+      const error = field.querySelector<HTMLElement>('.error')!;
+      const hint = field.querySelector('.hint');
+      field.classList.toggle('has-error', message !== null);
+      error.hidden = message === null;
+      error.querySelector('.error-text')!.textContent = message ?? '';
+      if (message === null) input.removeAttribute('aria-invalid');
+      else input.setAttribute('aria-invalid', 'true');
+      const describedBy = [hint?.id, message !== null ? error.id : null].filter(Boolean).join(' ');
+      if (describedBy) input.setAttribute('aria-describedby', describedBy);
+      else input.removeAttribute('aria-describedby');
+    }
+
+    function check(field: HTMLElement): string | null {
+      const problem = fieldProblem(field.dataset.field as FieldKey, control(field).value, todayOnTheCoast(new Date()));
+      return problem ? messageFor(field, problem) : null;
+    }
+
+    function renderSummary() {
+      const shown = fields.filter((f) => f.classList.contains('has-error'));
+      summaryList.replaceChildren(
+        ...shown.map((f) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${control(f).id}`;
+          link.textContent = f.querySelector('.error-text')!.textContent;
+          item.append(link);
+          return item;
+        }),
+      );
+      summary!.hidden = shown.length === 0;
+    }
+
+    form.addEventListener('submit', (event) => {
+      let problems = 0;
+      for (const field of fields) {
+        if (!('required' in field.dataset)) continue;
+        const message = check(field);
+        show(field, message);
+        if (message) problems++;
+      }
+      renderSummary();
+      if (problems > 0) {
+        event.preventDefault();
+        summary.focus();
+        summary.scrollIntoView({ block: 'start' });
+        return;
+      }
+      // Sending: one press only, and say so.
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? buttonText;
+      form.setAttribute('aria-busy', 'true');
+    });
+
+    // Once a field has been flagged, clear the flag as soon as it's put right,
+    // but never flag a field while someone is still typing in it.
+    for (const field of fields) {
+      const update = () => {
+        if (!field.classList.contains('has-error')) return;
+        const message = check(field);
+        if (message === null) {
+          show(field, null);
+          renderSummary();
+        }
+      };
+      control(field).addEventListener('input', update);
+      control(field).addEventListener('change', update);
+    }
+
+    // A summary link goes to the field and brings its label into view too.
+    summary.addEventListener('click', (event) => {
+      const link = (event.target as HTMLElement).closest('a');
+      const input = link && document.getElementById(link.hash.slice(1));
+      if (!input) return;
+      event.preventDefault();
+      input.closest('[data-field]')?.scrollIntoView({ block: 'start' });
+      input.focus({ preventScroll: true });
+    });
+
+    // Coming back with the browser's back button shouldn't leave it stuck on "Sending…".
+    window.addEventListener('pageshow', () => {
+      button.disabled = false;
+      button.textContent = buttonText;
+      form.removeAttribute('aria-busy');
+    });
+
+    // A bounced form arrives with the summary showing; make sure it has focus.
+    if (!summary.hidden && document.activeElement !== summary) summary.focus();
+  }
+</script>
+
 <style>
-  .enquire { padding-block: var(--space-5); max-width: 40rem; }
+  .enquire { padding-block: var(--space-5); max-width: 36rem; }
   .intro { color: var(--ink-muted); margin-bottom: var(--space-4); }
-  .notice {
-    border-left: 3px solid var(--accent);
+
+  .enquire { --error: #b3321f; }
+
+  .summary {
+    border: 3px solid var(--error);
     background: var(--surface);
     padding: var(--space-2) var(--space-3);
-    margin-bottom: var(--space-3);
+    margin-bottom: var(--space-4);
   }
-  form { display: grid; gap: var(--space-3); }
-  label { display: grid; gap: 6px; font-size: var(--step--1); font-weight: 500; }
+  .summary:focus { outline: 3px solid var(--ink); outline-offset: 3px; }
+  .summary h2 { font-size: var(--step-1); margin: 0 0 var(--space-1); }
+  .summary ul { margin: 0; padding-left: 1.2em; }
+  .summary li + li { margin-top: 0.4rem; }
+  .summary a { color: var(--error); font-weight: 500; }
+
+  form { display: grid; gap: var(--space-4); }
+  .field { display: grid; gap: 6px; scroll-margin-top: var(--space-3); }
+  .field.has-error { border-left: 4px solid var(--error); padding-left: var(--space-2); }
+  label { font-size: var(--step-0); font-weight: 500; }
   .optional { font-weight: 400; color: var(--ink-muted); }
-  small { font-weight: 400; color: var(--ink-muted); font-size: 0.8rem; }
+  .hint, .error { margin: 0; font-size: var(--step--1); line-height: 1.45; }
+  .hint { color: var(--ink-muted); }
+  .error { color: var(--error); font-weight: 500; }
+  .error[hidden] { display: none; }
+
   input, select {
     font: inherit;
-    font-size: var(--step-0);
+    /* 16px or more, so iOS doesn't zoom in on focus. */
+    font-size: max(16px, var(--step-0));
     font-weight: 400;
+    width: 100%;
+    min-height: 48px;
     padding: 12px 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--support);
     background: var(--surface);
     color: var(--ink);
     border-radius: 2px;
   }
+  /* iOS draws an empty date input as a short pill; keep it field-shaped. */
+  input[type='date'] { -webkit-appearance: none; appearance: none; display: block; }
+  input[type='date']::-webkit-date-and-time-value { text-align: left; }
+  .has-error input, .has-error select { border: 2px solid var(--error); }
   input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: 3px solid var(--ink);
     outline-offset: 2px;
   }
-  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
-  @media (max-width: 520px) { .pair { grid-template-columns: 1fr; } }
+
+  .send { display: grid; gap: var(--space-1); justify-items: start; }
+  .send .button { margin-top: 0; min-height: 48px; }
+  .send .button:disabled { opacity: 0.7; cursor: progress; }
+  .promise { margin: 0; font-size: var(--step--1); color: var(--ink-muted); }
+  @media (max-width: 520px) {
+    .send { justify-items: stretch; }
+    .send .button { width: 100%; }
+  }
+
   .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
-  button { justify-self: start; margin-top: 0; }
+  .visually-hidden {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+  }
 </style>

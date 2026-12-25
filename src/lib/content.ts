@@ -10,6 +10,13 @@ export async function getCopy() {
   return entry.data;
 }
 
+/** What the enquiry form and its thank-you page say (src/content/enquiry.yaml). */
+export async function getEnquiryCopy() {
+  const entry = await getEntry('enquiry', 'enquiry');
+  if (!entry) throw new Error('Missing content: src/content/enquiry.yaml');
+  return entry.data;
+}
+
 /**
  * Fails the build when a page or piece the live site shows links to one it
  * doesn't (a draft). Drafts go live one at a time, so this catches the broken
