@@ -116,7 +116,7 @@ const missing = (bounce?.missing ?? []).filter((key) => key in LABELS);
 </Base>
 
 <style>
-  .enquire { padding-block: var(--space-5); max-width: 40rem; }
+  .enquire { padding-block: var(--space-5); max-width: var(--measure-text); }
   .intro { color: var(--ink-muted); margin-bottom: var(--space-4); }
   .notice {
     border-left: 3px solid var(--accent);
@@ -125,21 +125,21 @@ const missing = (bounce?.missing ?? []).filter((key) => key in LABELS);
     margin-bottom: var(--space-3);
   }
   form { display: grid; gap: var(--space-3); }
-  label { display: grid; gap: 6px; font-size: var(--step--1); font-weight: 500; }
+  label { display: grid; gap: var(--space-0); font-size: var(--step--1); font-weight: 500; }
   .optional { font-weight: 400; color: var(--ink-muted); }
-  small { font-weight: 400; color: var(--ink-muted); font-size: 0.8rem; }
+  small { font-weight: 400; color: var(--ink-muted); font-size: var(--step--2); }
   input, select {
     font: inherit;
     font-size: var(--step-0);
     font-weight: 400;
     padding: 12px 14px;
-    border: 1px solid var(--line);
+    border: 1px solid var(--line-strong);
     background: var(--surface);
     color: var(--ink);
-    border-radius: 2px;
+    border-radius: var(--radius);
   }
   input:focus-visible, select:focus-visible {
-    outline: 2px solid var(--ink);
+    outline: var(--focus-ring);
     outline-offset: 2px;
   }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3); }
