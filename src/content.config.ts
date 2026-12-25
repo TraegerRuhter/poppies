@@ -3,6 +3,7 @@ import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { parse } from 'yaml';
 import { PATH_KEYS } from './lib/paths';
+import { FIELDS, type FieldKey } from './lib/enquiry';
 import { MENU_KEYS, STATUSES, type MenuKey } from './lib/publish';
 
 // Page copy lives in content, not in components (decisions §4), so a CMS later
@@ -145,4 +146,45 @@ const copy = defineCollection({
   }),
 });
 
-export const collections = { pages, slots, photos, services, info, guides, serviceArea, copy };
+// What the enquiry form and its thank-you page say (decisions §4). Which
+// fields are required stays in src/lib/enquiry.ts; every required field must
+// say here how to ask for it again.
+const enquiryField = z.object({
+  label: z.string(),
+  hint: z.string().optional(),
+  blank: z.string().optional(),
+  invalid: z.string().optional(),
+  past: z.string().optional(),
+  choose: z.string().optional(),
+  options: z.array(z.string()).optional(),
+});
+const enquiry = defineCollection({
+  loader: file('src/content/enquiry.yaml', {
+    parser: (text) => [{ id: 'enquiry', ...(parse(text) as object) }],
+  }),
+  schema: z.object({
+    page: z.object({ title: z.string(), description: z.string(), eyebrow: z.string(), heading: z.string(), intro: z.string() }),
+    optional: z.string(),
+    errors: z.object({ title: z.string(), heading: z.string(), prefix: z.string() }),
+    submit: z.string(),
+    sending: z.string(),
+    promise: z.string(),
+    fields: z
+      .object(Object.fromEntries(FIELDS.map((f) => [f.key, enquiryField])) as Record<FieldKey, typeof enquiryField>)
+      .refine((fields) => FIELDS.every((f) => !f.required || fields[f.key].blank), {
+        message: 'Every required enquiry field needs a `blank` message',
+      }),
+    thanks: z.object({
+      title: z.string(),
+      description: z.string(),
+      eyebrow: z.string(),
+      heading: z.string(),
+      lead: z.string(),
+      nextHeading: z.string(),
+      next: z.array(z.string()).min(1),
+      back: z.string(),
+    }),
+  }),
+});
+
+export const collections = { pages, slots, photos, services, info, guides, serviceArea, copy, enquiry };

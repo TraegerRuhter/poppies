@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  fieldProblem,
   handleEnquiry,
+  todayOnTheCoast,
   HONEYPOT,
   MAX_FIELD_LENGTH,
   type Bounce,
@@ -54,6 +56,8 @@ function fakes() {
       limiter: createRateLimiter({ limit: 100, windowMs: 60_000 }),
       mailTimeoutMs: 1_000,
       mirrorTimeoutMs: 1_000,
+      // Christmas morning on the coast; the default submission's date is next June.
+      now: () => new Date('2026-12-25T18:00:00Z'),
       bounce: (b: Bounce) => {
         bounced.push(b);
         return new Response('the form again', { status: 400 });
@@ -264,6 +268,28 @@ describe('handleEnquiry', () => {
     expect(sent).toHaveLength(0);
   });
 
+  it('asks again for a date that has already passed, without counting it against the sender', async () => {
+    const { sent, bounced, deps } = fakes();
+    deps.limiter = createRateLimiter({ limit: 1, windowMs: 60_000 });
+
+    await handleEnquiry(submission({ date: '2026-12-24' }), deps);
+    const response = await handleEnquiry(submission({ date: '2026-12-25' }), deps);
+
+    expect(bounced.map((b) => b.missing)).toEqual([['date']]);
+    expect(response.headers.get('location')).toBe('/enquire/thanks');
+    expect(sent).toHaveLength(1);
+  });
+
+  it("judges a past date by the coast's calendar, not the server's", async () => {
+    const { sent, deps } = fakes();
+    // 22:00 on 11 June in Oregon is already 12 June in UTC.
+    deps.now = () => new Date('2027-06-12T05:00:00Z');
+
+    await handleEnquiry(submission({ date: '2027-06-11' }), deps);
+
+    expect(sent).toHaveLength(1);
+  });
+
   describe('rate limiting', () => {
     const HOUR = 60 * 60 * 1000;
 
@@ -319,5 +345,45 @@ describe('handleEnquiry', () => {
       expect(response.headers.get('location')).toBe('/enquire/thanks');
       expect(sent).toHaveLength(2);
     });
+  });
+});
+
+describe('todayOnTheCoast', () => {
+  it("gives the date in Oregon as YYYY-MM-DD, which a date input's min accepts", () => {
+    expect(todayOnTheCoast(new Date('2027-06-12T05:00:00Z'))).toBe('2027-06-11');
+    expect(todayOnTheCoast(new Date('2027-06-12T08:00:00Z'))).toBe('2027-06-12');
+  });
+});
+
+describe('fieldProblem', () => {
+  const today = '2026-12-25';
+
+  it('calls a required answer left blank, or only spaces, blank', () => {
+    expect(fieldProblem('name', '', today)).toBe('blank');
+    expect(fieldProblem('town', '   ', today)).toBe('blank');
+    expect(fieldProblem('date', '', today)).toBe('blank');
+  });
+
+  it('calls a required answer in the wrong shape invalid', () => {
+    expect(fieldProblem('email', 'rosa at example', today)).toBe('invalid');
+    expect(fieldProblem('date', '2027-02-30', today)).toBe('invalid');
+    expect(fieldProblem('eventType', 'zzz', today)).toBe('invalid');
+  });
+
+  it('calls a date before today past, and today itself fine', () => {
+    expect(fieldProblem('date', '2026-12-24', today)).toBe('past');
+    expect(fieldProblem('date', '2026-12-25', today)).toBeNull();
+  });
+
+  it('never finds a problem with an optional answer', () => {
+    for (const key of ['scale', 'colours', 'budget', 'latex', 'source'] as const) {
+      expect(fieldProblem(key, '', today)).toBeNull();
+    }
+  });
+
+  it('finds no problem with good answers', () => {
+    expect(fieldProblem('name', 'Rosa Diaz', today)).toBeNull();
+    expect(fieldProblem('email', 'rosa@example.com', today)).toBeNull();
+    expect(fieldProblem('eventType', 'wedding', today)).toBeNull();
   });
 });

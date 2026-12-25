@@ -1,0 +1,84 @@
+# Everything the enquiry form and its thank-you page say (decisions §4).
+# Which fields are required, and the rules they're checked against, live in
+# src/lib/enquiry.ts. Every required field needs a `blank` message here; the
+# build fails without one. `invalid` and `past` are only used by the fields
+# that have a shape (email, date, what you're planning).
+page:
+  title: Enquire
+  description: Tell us about your celebration or wedding on the Oregon coast — the date, the place and roughly what you have in mind.
+  eyebrow: Enquire
+  heading: Tell us about your day.
+  intro: A few details help us come back with something useful. We reply to every enquiry.
+# Shown after the label of every field that can be left blank.
+optional: (optional)
+errors:
+  # Goes in front of the page title when the form comes back with problems.
+  title: Check the form
+  heading: A few things to check
+  # Read out before each message under a field, for screen readers only.
+  prefix: "Error:"
+submit: Send enquiry
+sending: Sending…
+# Under the button: what happens when they press it.
+promise: We'll reply by email within a day, usually much sooner.
+fields:
+  name:
+    label: Your name
+    blank: Enter your name, so we know who we're writing to.
+  email:
+    label: Your email
+    blank: Enter your email address, so we can reply.
+    invalid: Check your email address. It should look like name@example.com.
+  eventType:
+    label: What are you planning?
+    choose: Choose one
+    blank: Choose what you're planning.
+    invalid: Choose one of the options.
+  date:
+    label: The date
+    hint: So we can check we're free.
+    blank: Enter the date of your event.
+    invalid: Enter the date as a month, day and year.
+    past: That date has already passed. Enter the date of your event.
+  town:
+    label: Town or venue
+    hint: Travel along the coast changes the quote.
+    blank: Enter the town or venue. A rough idea is fine.
+  scale:
+    label: Roughly how big?
+    hint: For example, a garland for the cake table or an arch for the ceremony.
+  colours:
+    label: Colours
+    hint: For example, sage and cream. Not sure yet? We'll suggest some.
+  budget:
+    label: Budget, if you have one in mind
+    hint: A rough figure or range is plenty. It helps us suggest something that fits.
+  latex:
+    label: Anyone with a latex allergy?
+    hint: Most balloons are natural latex. Tell us and we'll plan around it. Leave blank if not.
+  source:
+    label: How did you hear about us?
+    choose: Choose one
+    # Where enquiries come from, so effort goes to the channels that book work.
+    options:
+      - Google
+      - Instagram
+      - Facebook
+      - Nextdoor
+      - A venue
+      - A planner or photographer
+      - A friend
+      - Saw one of our installations
+      - Somewhere else
+thanks:
+  title: Thank you
+  description: Your enquiry has been sent.
+  eyebrow: Enquiry sent
+  heading: Thank you.
+  lead: We've got your details.
+  nextHeading: What happens next
+  next:
+    - We'll reply by email within a day, usually much sooner, even if we're already booked that day.
+    - If we can do it, we'll send a short quote with the piece, the size, the colours and the price.
+    - Can't see our reply? Have a look in your spam or promotions folder.
+  back: Back to the home page

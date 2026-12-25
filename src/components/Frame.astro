@@ -58,14 +58,14 @@ const aspect = (slot?.data.aspect ?? '4:5').replace(':', ' / ');
     border: 1px solid var(--support);
   }
   .placeholder .caption {
-    font-size: 0.72rem;
+    font-size: var(--step--2);
     letter-spacing: 0.14em;
     text-transform: uppercase;
   }
   /* The shot-list note, so an empty slot says what belongs in it. Clamped so
      it stays quiet in small gallery cells. */
   .placeholder .framing {
-    font-size: 0.78rem;
+    font-size: var(--step--2);
     line-height: 1.45;
     max-width: 26ch;
     display: -webkit-box;

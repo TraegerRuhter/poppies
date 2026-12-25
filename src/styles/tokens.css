@@ -6,25 +6,43 @@
   set data-temperature="warm" (celebrations) or "cool" (weddings) on <html>,
   or on any element to tint just that part (the doorway cards do this).
   Only the ground, surface and support tones move; ink and accent stay put.
+
+  Every token is documented, with contrast ratios, in docs/design-system.md.
 */
 :root {
+  /* Light only: there is no dark mode, so form controls, scrollbars and
+     date pickers must render light too. */
+  color-scheme: light;
+
   --ground: #f6f2ec;
   --surface: #fffdf9;
   --ink: #2a2622;
   --ink-muted: #6f675e;
   --line: #e2dbd1;
+  /* Borders that must be seen (form controls): ≥3:1 on every ground. */
+  --line-strong: #8f8478;
   --support: #8a7d6c;
   --accent: #d2452f;
+  /* The button's hover and pressed fill; ground text on it is 10.5:1. */
+  --ink-hover: #3d3731;
+  --selection: #f2c9bf;
+
+  /* Focus: one thick, high-contrast ring everywhere (WCAG 2.4.7 / 2.4.13). */
+  --focus-ring: 3px solid var(--ink);
+  --focus-offset: 3px;
 
   --font-display: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Inter Variable', system-ui, sans-serif;
 
+  /* Small labels: eyebrows, captions, hints, dev flags. */
+  --step--2: 0.78rem;
   --step--1: 0.875rem;
   --step-0: 1rem;
   --step-1: 1.25rem;
   --step-2: clamp(1.5rem, 3.4vw, 2.2rem);
   --step-3: clamp(2rem, 5vw, 3.4rem);
 
+  --space-0: 0.25rem;
   --space-1: 0.5rem;
   --space-2: 1rem;
   --space-3: 1.5rem;
@@ -32,9 +50,15 @@
   --space-5: 4rem;
   --gutter: 16px;
   --measure: 1080px;
+  /* Readable line lengths for running text (about 70 and 60 characters). */
+  --measure-text: 40rem;
+  --measure-narrow: 34rem;
+  --gallery-gap: 0.75rem;
+  --radius: 2px;
 
   --ease: cubic-bezier(0.2, 0.6, 0.2, 1);
-  --rise-duration: 700ms;
+  --duration: 250ms;
+  --rise-duration: 600ms;
 }
 
 [data-temperature='warm'] {

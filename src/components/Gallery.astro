@@ -32,8 +32,8 @@ const layout = galleryRows(frames);
 <style>
   /* Every row fills its width at a fixed proportion, so the wall never shows a
      gap whatever the photo count; photos crop to the cell. */
-  .gallery { display: grid; gap: 12px; }
-  .row { display: grid; gap: 12px; }
+  .gallery { display: grid; gap: var(--gallery-gap); }
+  .row { display: grid; gap: var(--gallery-gap); }
   .feature { grid-template-columns: 2fr 1fr; aspect-ratio: 2.1; }
   .pair { grid-template-columns: 1fr 1fr; aspect-ratio: 2; }
   .trio { grid-template-columns: 1fr 1fr 1fr; aspect-ratio: 2.4; }

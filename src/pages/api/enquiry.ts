@@ -33,4 +33,5 @@ export const POST: APIRoute = ({ request, locals, rewrite }) =>
       return rewrite(new Request(new URL('/enquire', request.url)));
     },
     mirrorTimeoutMs: 3_000,
+    now: () => new Date(),
   });
