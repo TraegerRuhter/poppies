@@ -5,21 +5,23 @@ import { PATHS } from './paths';
 import type { RateLimiter } from './rate-limit';
 
 // Every enquiry field in one place: its form name, its label in the email, its
-// Airtable column, how the form asks for it when missing (null if optional),
-// and what the email shows when it is left blank. Budget especially is soft
-// (decisions §3).
+// Airtable column, whether the form insists on it, and what the email shows
+// when it is left blank. Budget especially is soft (decisions §3). What the
+// form itself says about each field lives in src/content/enquiry.yaml.
 export const FIELDS = [
-  { key: 'name', label: 'Name', column: 'Name', missing: 'your name', blank: '' },
-  { key: 'email', label: 'Email', column: 'Email', missing: 'an email address we can reply to', blank: '' },
-  { key: 'date', label: 'Date', column: 'Date', missing: 'the date', blank: '' },
-  { key: 'town', label: 'Town or venue', column: 'Town', missing: 'the town or venue', blank: '' },
-  { key: 'eventType', label: 'Event', column: 'Event', missing: 'what you are planning', blank: '' },
-  { key: 'scale', label: 'Scale', column: 'Scale', missing: null, blank: '—' },
-  { key: 'colours', label: 'Colours', column: 'Colours', missing: null, blank: '—' },
-  { key: 'budget', label: 'Budget', column: 'Budget', missing: null, blank: 'not given' },
-  { key: 'latex', label: 'Latex allergy', column: 'Latex allergy', missing: null, blank: 'none mentioned' },
-  { key: 'source', label: 'Heard about us', column: 'Heard about us', missing: null, blank: 'not given' },
+  { key: 'name', label: 'Name', column: 'Name', required: true, blank: '' },
+  { key: 'email', label: 'Email', column: 'Email', required: true, blank: '' },
+  { key: 'date', label: 'Date', column: 'Date', required: true, blank: '' },
+  { key: 'town', label: 'Town or venue', column: 'Town', required: true, blank: '' },
+  { key: 'eventType', label: 'Event', column: 'Event', required: true, blank: '' },
+  { key: 'scale', label: 'Scale', column: 'Scale', required: false, blank: '—' },
+  { key: 'colours', label: 'Colours', column: 'Colours', required: false, blank: '—' },
+  { key: 'budget', label: 'Budget', column: 'Budget', required: false, blank: 'not given' },
+  { key: 'latex', label: 'Latex allergy', column: 'Latex allergy', required: false, blank: 'none mentioned' },
+  { key: 'source', label: 'Heard about us', column: 'Heard about us', required: false, blank: 'not given' },
 ] as const;
+
+export type FieldKey = (typeof FIELDS)[number]['key'];
 
 // What the form offers under "What are you planning?", and so the only event
 // types the server accepts.
@@ -32,7 +34,7 @@ export const EVENT_TYPES = [
 // same cap, so only a hand-built request is ever cut short.
 export const MAX_FIELD_LENGTH = 500;
 
-export type Enquiry = Record<(typeof FIELDS)[number]['key'], string>;
+export type Enquiry = Record<FieldKey, string>;
 
 export interface EnquiryEmail {
   to: string[];
@@ -43,7 +45,7 @@ export interface EnquiryEmail {
 
 /** A submission that needs another go: what to ask for, and what was typed. */
 export interface Bounce {
-  missing: string[];
+  missing: FieldKey[];
   enquiry: Enquiry;
 }
 
@@ -63,6 +65,8 @@ export interface EnquiryDeps {
    * history or a request log.
    */
   bounce: (bounce: Bounce) => Response | Promise<Response>;
+  /** The clock, so "a date that has already passed" can be tested. */
+  now: () => Date;
 }
 
 // Deliberately not a name a browser or password manager would autofill (the
@@ -76,18 +80,50 @@ function isCalendarDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString().startsWith(value);
 }
 
+/**
+ * Today's date where the business is (YYYY-MM-DD, as a date input reads and
+ * writes it), so "already passed" means the same on the server, in the form's
+ * `min` and in the browser, wherever each happens to be.
+ */
+export function todayOnTheCoast(now: Date): string {
+  // en-CA formats as YYYY-MM-DD.
+  return new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/Los_Angeles',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(now);
+}
+
 // Required fields with a shape of their own; the rest only need an answer.
-const VALID: Partial<Record<keyof Enquiry, (value: string) => boolean>> = {
+const VALID: Partial<Record<FieldKey, (value: string) => boolean>> = {
   email: (value) => /^[^\s@]+@[^\s@]+$/.test(value),
   date: isCalendarDate,
   eventType: (value) => EVENT_TYPES.some((t) => t.value === value),
 };
 
+/** Why the form would ask for an answer again, if it would. */
+export type Problem = 'blank' | 'invalid' | 'past';
+
+/**
+ * What, if anything, is wrong with one answer. The one rule for the server,
+ * the bounced form and the browser's check before sending, so they never
+ * disagree. `today` is from todayOnTheCoast.
+ */
+export function fieldProblem(key: FieldKey, value: string, today: string): Problem | null {
+  const field = FIELDS.find((f) => f.key === key);
+  if (!field?.required) return null;
+  const answer = value.trim();
+  if (answer === '') return 'blank';
+  if (!(VALID[key]?.(answer) ?? true)) return 'invalid';
+  // Same-length ISO dates compare correctly as strings.
+  if (key === 'date' && answer < today) return 'past';
+  return null;
+}
+
 /** Required fields that are blank or unusable, which the form asks for again. */
-function missingFields(enquiry: Enquiry): string[] {
-  return FIELDS.filter((f) => f.missing !== null)
-    .filter((f) => !(VALID[f.key]?.(enquiry[f.key]) ?? enquiry[f.key] !== ''))
-    .map((f) => f.key);
+function missingFields(enquiry: Enquiry, today: string): FieldKey[] {
+  return FIELDS.filter((f) => fieldProblem(f.key, enquiry[f.key], today) !== null).map((f) => f.key);
 }
 
 function readEnquiry(form: FormData): Enquiry {
@@ -140,7 +176,7 @@ export async function handleEnquiry(request: Request, deps: EnquiryDeps): Promis
 
   // Validate before counting, so correcting a bounced form costs nothing.
   const enquiry = readEnquiry(form);
-  const missing = missingFields(enquiry);
+  const missing = missingFields(enquiry, todayOnTheCoast(deps.now()));
   if (missing.length > 0) return deps.bounce({ missing, enquiry });
 
   const sender = request.headers.get('x-forwarded-for')?.split(',')[0].trim() || 'unknown';
